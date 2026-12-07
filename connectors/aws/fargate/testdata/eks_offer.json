@@ -1,0 +1,191 @@
+{
+  "formatVersion": "v1.0",
+  "disclaimer": "This pricing list is for informational purposes only. All prices are subject to the additional terms included in the pricing pages on http://aws.amazon.com. All Free Tier prices are also subject to the terms included at https://aws.amazon.com/free/",
+  "offerCode": "AmazonEKS",
+  "version": "20261111153557",
+  "publicationDate": "2026-11-11T15:35:57Z",
+  "products": {
+    "C372WXFJQCBP6VQQ": {
+      "sku": "C372WXFJQCBP6VQQ",
+      "productFamily": "Compute",
+      "attributes": {
+        "servicecode": "AmazonEKS",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "usagetype": "USE1-AmazonEKS-Hours:4XL-ProvisionedTier",
+        "operation": "ProvisionedControlPlaneUsage",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon Elastic Container Service for Kubernetes",
+        "tiertype": "HAProvisioned4XL"
+      }
+    },
+    "XH3SZDTZN825QYZD": {
+      "sku": "XH3SZDTZN825QYZD",
+      "productFamily": "Compute",
+      "attributes": {
+        "servicecode": "AmazonEKS",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "usagetype": "USE1-Fargate-EphemeralStorage-GB-Hours",
+        "operation": "",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon Elastic Container Service for Kubernetes",
+        "storagetype": "default"
+      }
+    },
+    "3JPC5EER47BUUFC6": {
+      "sku": "3JPC5EER47BUUFC6",
+      "productFamily": "Compute",
+      "attributes": {
+        "servicecode": "AmazonEKS",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "tenancy": "Shared",
+        "usagetype": "USE1-Fargate-vCPU-Hours:perCPU",
+        "operation": "",
+        "cputype": "perCPU",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon Elastic Container Service for Kubernetes"
+      }
+    },
+    "PT22UKNZNU9D3XSN": {
+      "sku": "PT22UKNZNU9D3XSN",
+      "productFamily": "Compute",
+      "attributes": {
+        "servicecode": "AmazonEKS",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "tenancy": "Shared",
+        "usagetype": "USE1-Fargate-GB-Hours",
+        "operation": "",
+        "memorytype": "perGB",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon Elastic Container Service for Kubernetes"
+      }
+    },
+    "WSQVUF527AQ8ZBPA": {
+      "sku": "WSQVUF527AQ8ZBPA",
+      "productFamily": "Compute",
+      "attributes": {
+        "servicecode": "AmazonEKS",
+        "location": "EU (Ireland)",
+        "locationType": "AWS Region",
+        "tenancy": "Shared",
+        "usagetype": "EU-Fargate-vCPU-Hours:perCPU",
+        "operation": "",
+        "cputype": "perCPU",
+        "regionCode": "eu-west-1",
+        "servicename": "Amazon Elastic Container Service for Kubernetes"
+      }
+    }
+  },
+  "terms": {
+    "OnDemand": {
+      "C372WXFJQCBP6VQQ": {
+        "C372WXFJQCBP6VQQ.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "C372WXFJQCBP6VQQ",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "C372WXFJQCBP6VQQ.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "C372WXFJQCBP6VQQ.JRTCKXETXF.6YS6EN2CT7",
+              "description": "$6.90 per Hour for 4XL Provisioned Tier in US East (N. Virginia)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hours",
+              "pricePerUnit": {
+                "USD": "6.9000000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "XH3SZDTZN825QYZD": {
+        "XH3SZDTZN825QYZD.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "XH3SZDTZN825QYZD",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "XH3SZDTZN825QYZD.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "XH3SZDTZN825QYZD.JRTCKXETXF.6YS6EN2CT7",
+              "description": "AWS Fargate - Ephemeral Storage - US East (N. Virginia)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "GB-Hours",
+              "pricePerUnit": {
+                "USD": "0.0001110000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "3JPC5EER47BUUFC6": {
+        "3JPC5EER47BUUFC6.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "3JPC5EER47BUUFC6",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "3JPC5EER47BUUFC6.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "3JPC5EER47BUUFC6.JRTCKXETXF.6YS6EN2CT7",
+              "description": "AWS Fargate - vCPU - US East (N. Virginia)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "hours",
+              "pricePerUnit": {
+                "USD": "0.0404800000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "PT22UKNZNU9D3XSN": {
+        "PT22UKNZNU9D3XSN.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "PT22UKNZNU9D3XSN",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "PT22UKNZNU9D3XSN.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "PT22UKNZNU9D3XSN.JRTCKXETXF.6YS6EN2CT7",
+              "description": "AWS Fargate - Memory  - US East (N.Virginia)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "hours",
+              "pricePerUnit": {
+                "USD": "0.0044450000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "WSQVUF527AQ8ZBPA": {
+        "WSQVUF527AQ8ZBPA.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "WSQVUF527AQ8ZBPA",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "WSQVUF527AQ8ZBPA.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "WSQVUF527AQ8ZBPA.JRTCKXETXF.6YS6EN2CT7",
+              "description": "AWS Fargate - vCPU - EU (Ireland)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "hours",
+              "pricePerUnit": {
+                "USD": "0.0404800000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      }
+    }
+  }
+}
