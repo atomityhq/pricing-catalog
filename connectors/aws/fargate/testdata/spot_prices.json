@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "copyright": "Copyright 2019 Amazon.com, Inc. or its affiliates. All rights reserved.",
+    "disclaimer": "This file is intended for use only on aws.amazon.com. We do not guarantee its availability or accuracy.",
+    "format:version": "1.0",
+    "source:version": "20190730194642"
+  },
+  "prices": [
+    {
+      "id": "4d839978-567c-49d7-876c-13043e5429ff",
+      "unit": "vCPU-Hours",
+      "price": {
+        "USD": "0.01299123"
+      },
+      "attributes": {
+        "aws:region": "us-east-1",
+        "aws:label": "per vCPU per hour"
+      }
+    },
+    {
+      "id": "5e57b9c8-1429-4618-b863-39262417c86f",
+      "unit": "GB-Hours",
+      "price": {
+        "USD": "0.00142653"
+      },
+      "attributes": {
+        "aws:region": "us-east-1",
+        "aws:label": "per GB per hour"
+      }
+    },
+    {
+      "id": "5f5473ae-27da-46c5-a57f-fa947d0fb571",
+      "unit": "ARM-vCPU-Hours",
+      "price": {
+        "USD": "0.0103917"
+      },
+      "attributes": {
+        "aws:region": "us-east-1",
+        "aws:label": "per ARM vCPU per hour"
+      }
+    },
+    {
+      "id": "22b65b7a-97b0-4745-9b17-ca1f280c64b9",
+      "unit": "ARM-GB-Hours",
+      "price": {
+        "USD": "0.00114251"
+      },
+      "attributes": {
+        "aws:region": "us-east-1",
+        "aws:label": "per ARM GB per hour"
+      }
+    },
+    {
+      "id": "5ca46546-2e14-441f-8f36-3a8efe02408a",
+      "unit": "vCPU-Hours",
+      "price": {
+        "USD": "0.01216091"
+      },
+      "attributes": {
+        "aws:region": "eu-west-1",
+        "aws:label": "per vCPU per hour"
+      }
+    },
+    {
+      "id": "acec1954-4c22-457d-8911-59dd466a6d6f",
+      "unit": "ARM-GB-Hours",
+      "price": {
+        "USD": "7.83E-4"
+      },
+      "attributes": {
+        "aws:region": "ap-south-2",
+        "aws:label": "per ARM GB per hour"
+      }
+    },
+    {
+      "id": "50a972ed-6d3b-4b3a-bfaf-a38c3160b0d9",
+      "unit": "ARM-GB-Hours",
+      "price": {
+        "USD": "8.0398E-4"
+      },
+      "attributes": {
+        "aws:region": "ap-south-1",
+        "aws:label": "per ARM GB per hour"
+      }
+    }
+  ]
+}
