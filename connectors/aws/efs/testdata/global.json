@@ -1,0 +1,223 @@
+{
+  "formatVersion": "v1.0",
+  "disclaimer": "This pricing list is for informational purposes only. All prices are subject to the additional terms included in the pricing pages on http://aws.amazon.com. All Free Tier prices are also subject to the terms included at https://aws.amazon.com/free/",
+  "offerCode": "AmazonEFS",
+  "version": "20261125150151",
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "products": {
+    "WDJR7Q9RKV87VCVK": {
+      "sku": "WDJR7Q9RKV87VCVK",
+      "productFamily": "Storage",
+      "attributes": {
+        "servicecode": "AmazonEFS",
+        "location": "EU (Ireland)",
+        "locationType": "AWS Region",
+        "storageClass": "General Purpose",
+        "usagetype": "EU-TimedStorage-ByteHrs",
+        "operation": "",
+        "regionCode": "eu-west-1",
+        "servicename": "Amazon Elastic File System"
+      }
+    },
+    "WXVH6VK5KXRPNHEM": {
+      "sku": "WXVH6VK5KXRPNHEM",
+      "productFamily": "Provisioned Throughput",
+      "attributes": {
+        "servicecode": "AmazonEFS",
+        "location": "EU (Ireland)",
+        "locationType": "AWS Region",
+        "usagetype": "EU-IncludedTP-MiBpsHrs",
+        "operation": "",
+        "regionCode": "eu-west-1",
+        "servicename": "Amazon Elastic File System",
+        "throughputClass": "Included"
+      }
+    },
+    "RV8CCARWJQXREPT4": {
+      "sku": "RV8CCARWJQXREPT4",
+      "productFamily": "Provisioned Throughput",
+      "attributes": {
+        "servicecode": "AmazonEFS",
+        "location": "EU (Ireland)",
+        "locationType": "AWS Region",
+        "usagetype": "EU-ProvisionedTP-MiBpsHrs",
+        "operation": "",
+        "regionCode": "eu-west-1",
+        "servicename": "Amazon Elastic File System",
+        "throughputClass": "Provisioned"
+      }
+    },
+    "UZ53M743SDA37R4M": {
+      "sku": "UZ53M743SDA37R4M",
+      "productFamily": "Storage",
+      "attributes": {
+        "servicecode": "AmazonEFS",
+        "location": "EU (Ireland)",
+        "locationType": "AWS Region",
+        "storageClass": "One Zone-General Purpose",
+        "usagetype": "EU-TimedStorage-Z-ByteHrs",
+        "operation": "",
+        "regionCode": "eu-west-1",
+        "servicename": "Amazon Elastic File System"
+      }
+    },
+    "473BGTKYR4VW7PZK": {
+      "sku": "473BGTKYR4VW7PZK",
+      "productFamily": "Storage",
+      "attributes": {
+        "servicecode": "AmazonEFS",
+        "location": "EU (Ireland)",
+        "locationType": "AWS Region",
+        "storageClass": "Archive",
+        "usagetype": "EU-ArchiveTimedStorage-ByteHrs",
+        "operation": "",
+        "regionCode": "eu-west-1",
+        "servicename": "Amazon Elastic File System"
+      }
+    },
+    "YFV3RHAD3CDDP3VE": {
+      "sku": "YFV3RHAD3CDDP3VE",
+      "productFamily": "Storage",
+      "attributes": {
+        "servicecode": "AmazonEFS",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "storageClass": "General Purpose",
+        "usagetype": "USE1-TimedStorage-ByteHrs",
+        "operation": "",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon Elastic File System"
+      }
+    }
+  },
+  "terms": {
+    "OnDemand": {
+      "WDJR7Q9RKV87VCVK": {
+        "WDJR7Q9RKV87VCVK.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "WDJR7Q9RKV87VCVK",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "WDJR7Q9RKV87VCVK.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "WDJR7Q9RKV87VCVK.JRTCKXETXF.6YS6EN2CT7",
+              "description": "USD $0.33 per GB-Mo for Standard storage (EU)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "GB-Mo",
+              "pricePerUnit": {
+                "USD": "0.3300000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "WXVH6VK5KXRPNHEM": {
+        "WXVH6VK5KXRPNHEM.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "WXVH6VK5KXRPNHEM",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "WXVH6VK5KXRPNHEM.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "WXVH6VK5KXRPNHEM.JRTCKXETXF.6YS6EN2CT7",
+              "description": "USD $0.00 per MiBps-Mo for throughput included with Standard storage (EU)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "MiBps-Mo",
+              "pricePerUnit": {
+                "USD": "0.0000000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "RV8CCARWJQXREPT4": {
+        "RV8CCARWJQXREPT4.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "RV8CCARWJQXREPT4",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "RV8CCARWJQXREPT4.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "RV8CCARWJQXREPT4.JRTCKXETXF.6YS6EN2CT7",
+              "description": "USD $6.60 per MiBps-Mo for Provisioned Throughput (EU)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "MiBps-Mo",
+              "pricePerUnit": {
+                "USD": "6.6000000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "UZ53M743SDA37R4M": {
+        "UZ53M743SDA37R4M.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "UZ53M743SDA37R4M",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "UZ53M743SDA37R4M.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "UZ53M743SDA37R4M.JRTCKXETXF.6YS6EN2CT7",
+              "description": "$0.176 per GB-Mo for One Zone Storage in EU (Ireland)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "GB-Mo",
+              "pricePerUnit": {
+                "USD": "0.1760000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "473BGTKYR4VW7PZK": {
+        "473BGTKYR4VW7PZK.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "473BGTKYR4VW7PZK",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "473BGTKYR4VW7PZK.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "473BGTKYR4VW7PZK.JRTCKXETXF.6YS6EN2CT7",
+              "description": "USD $0.008 per GB-Mo for Archive storage (EU)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "GB-Mo",
+              "pricePerUnit": {
+                "USD": "0.0080000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "YFV3RHAD3CDDP3VE": {
+        "YFV3RHAD3CDDP3VE.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "YFV3RHAD3CDDP3VE",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "YFV3RHAD3CDDP3VE.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "YFV3RHAD3CDDP3VE.JRTCKXETXF.6YS6EN2CT7",
+              "description": "USD $0.30 per GB-Mo for Standard storage (USE1)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "GB-Mo",
+              "pricePerUnit": {
+                "USD": "0.3000000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      }
+    }
+  }
+}

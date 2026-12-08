@@ -1,0 +1,120 @@
+{
+  "formatVersion": "v1.0",
+  "disclaimer": "This pricing list is for informational purposes only. All prices are subject to the additional terms included in the pricing pages on http://aws.amazon.com. All Free Tier prices are also subject to the terms included at https://aws.amazon.com/free/",
+  "offerCode": "AmazonEFS",
+  "version": "20261125150151",
+  "publicationDate": "2026-11-25T15:01:51Z",
+  "products": {
+    "YFV3RHAD3CDDP3VE": {
+      "sku": "YFV3RHAD3CDDP3VE",
+      "productFamily": "Storage",
+      "attributes": {
+        "servicecode": "AmazonEFS",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "storageClass": "General Purpose",
+        "usagetype": "USE1-TimedStorage-ByteHrs",
+        "operation": "",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon Elastic File System"
+      }
+    },
+    "7F9VB2J3A3KYG3NW": {
+      "sku": "7F9VB2J3A3KYG3NW",
+      "productFamily": "Storage",
+      "attributes": {
+        "servicecode": "AmazonEFS",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "storageClass": "Infrequent Access",
+        "usagetype": "USE1-IADataAccess-Bytes",
+        "operation": "Read",
+        "accessType": "Read",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon Elastic File System"
+      }
+    },
+    "2FM7X8KGJEVSVJNJ": {
+      "sku": "2FM7X8KGJEVSVJNJ",
+      "productFamily": "Storage",
+      "attributes": {
+        "servicecode": "AmazonEFS",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "storageClass": "Infrequent Access",
+        "usagetype": "USE1-IADataAccess-Bytes",
+        "operation": "Write",
+        "accessType": "Write",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon Elastic File System"
+      }
+    }
+  },
+  "terms": {
+    "OnDemand": {
+      "YFV3RHAD3CDDP3VE": {
+        "YFV3RHAD3CDDP3VE.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "YFV3RHAD3CDDP3VE",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "YFV3RHAD3CDDP3VE.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "YFV3RHAD3CDDP3VE.JRTCKXETXF.6YS6EN2CT7",
+              "description": "USD $0.30 per GB-Mo for Standard storage (USE1)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "GB-Mo",
+              "pricePerUnit": {
+                "USD": "0.3000000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "7F9VB2J3A3KYG3NW": {
+        "7F9VB2J3A3KYG3NW.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "7F9VB2J3A3KYG3NW",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "7F9VB2J3A3KYG3NW.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "7F9VB2J3A3KYG3NW.JRTCKXETXF.6YS6EN2CT7",
+              "description": "USD $0.01 per GB for Infrequent Access reads (USE1)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "GB",
+              "pricePerUnit": {
+                "USD": "0.0100000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "2FM7X8KGJEVSVJNJ": {
+        "2FM7X8KGJEVSVJNJ.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "2FM7X8KGJEVSVJNJ",
+          "effectiveDate": "2026-11-01T00:00:00Z",
+          "priceDimensions": {
+            "2FM7X8KGJEVSVJNJ.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "2FM7X8KGJEVSVJNJ.JRTCKXETXF.6YS6EN2CT7",
+              "description": "USD $0.01 per GB for Infrequent Access writes (USE1)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "GB",
+              "pricePerUnit": {
+                "USD": "0.0100000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      }
+    }
+  }
+}
