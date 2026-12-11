@@ -1,0 +1,668 @@
+{
+  "skus": [
+    {
+      "name": "services/5AF5-2C11-D467/skus/38BC-F861-2EB5",
+      "skuId": "38BC-F861-2EB5",
+      "description": "Redis Capacity Basic M1 Iowa/South Carolina/Oregon",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore for Redis",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1", "us-east1", "us-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 49000000}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitDescription": "byte hour",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/5AF5-2C11-D467/skus/BF59-06FF-4968",
+      "skuId": "BF59-06FF-4968",
+      "description": "Redis Capacity Basic M2 Iowa/South Carolina/Oregon",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore for Redis",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1", "us-east1", "us-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 27000000}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitDescription": "byte hour",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/5AF5-2C11-D467/skus/BCFE-C13E-AAB3",
+      "skuId": "BCFE-C13E-AAB3",
+      "description": "Redis Capacity Basic M3 Iowa/South Carolina/Oregon",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore for Redis",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1", "us-east1", "us-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 23000000}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitDescription": "byte hour",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/5AF5-2C11-D467/skus/2F0E-CD28-0C69",
+      "skuId": "2F0E-CD28-0C69",
+      "description": "Redis Capacity Basic M4 Iowa/South Carolina/Oregon",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore for Redis",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1", "us-east1", "us-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 19000000}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitDescription": "byte hour",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/5AF5-2C11-D467/skus/3840-99EF-A5FE",
+      "skuId": "3840-99EF-A5FE",
+      "description": "Redis Capacity Basic M5 Iowa/South Carolina/Oregon",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore for Redis",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1", "us-east1", "us-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 16000000}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitDescription": "byte hour",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/5AF5-2C11-D467/skus/6CC9-917B-40AB",
+      "skuId": "6CC9-917B-40AB",
+      "description": "Redis Capacity Standard M1 Iowa/South Carolina/Oregon",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore for Redis",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1", "us-east1", "us-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 64000000}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitDescription": "byte hour",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/5AF5-2C11-D467/skus/7B1D-4C2E-9A10",
+      "skuId": "7B1D-4C2E-9A10",
+      "description": "Redis Capacity Standard M2 Iowa/South Carolina/Oregon",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore for Redis",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1", "us-east1", "us-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 54000000}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitDescription": "byte hour",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/5AF5-2C11-D467/skus/8C2E-5D3F-0B21",
+      "skuId": "8C2E-5D3F-0B21",
+      "description": "Commitment v1: Redis Capacity Standard M2 Iowa/South Carolina/Oregon",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore for Redis",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "Commit1Yr"
+      },
+      "serviceRegions": ["us-central1", "us-east1", "us-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 43200000}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitDescription": "byte hour",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/5AF5-2C11-D467/skus/9D3F-6E40-1C32",
+      "skuId": "9D3F-6E40-1C32",
+      "description": "Commitment v3: Redis Capacity Standard M2 Iowa/South Carolina/Oregon",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore for Redis",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "Commit3Yr"
+      },
+      "serviceRegions": ["us-central1", "us-east1", "us-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 32400000}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitDescription": "byte hour",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/5AF5-2C11-D467/skus/AE50-7F51-2D43",
+      "skuId": "AE50-7F51-2D43",
+      "description": "Redis Capacity Standard M4 Node with read replicas Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore for Redis",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 19000000}
+              }
+            ],
+            "usageUnitDescription": "hour",
+            "baseUnit": "s",
+            "baseUnitDescription": "second",
+            "baseUnitConversionFactor": 3600
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/5AF5-2C11-D467/skus/A6C0-6426-E169",
+      "skuId": "A6C0-6426-E169",
+      "description": "Memorystore for Redis Cluster: AOF Storage Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore for Redis",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 547950}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitDescription": "byte hour",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/5AF5-2C11-D467/skus/3270-7096-928F",
+      "skuId": "3270-7096-928F",
+      "description": "Memorystore for Redis Cluster: Network Data Transfer GCP Inter Region within North America",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore for Redis",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "GiBy",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 20000000}
+              }
+            ],
+            "usageUnitDescription": "gibibyte",
+            "baseUnit": "By",
+            "baseUnitDescription": "byte",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "MULTI_REGIONAL", "regions": ["us-central1"]}
+    },
+    {
+      "name": "services/A2B5-E0F1-B0F3/skus/B1C7-8A62-3E54",
+      "skuId": "B1C7-8A62-3E54",
+      "description": "Memorystore for Valkey: highmem-medium Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 192300000}
+              }
+            ],
+            "usageUnitDescription": "hour",
+            "baseUnit": "s",
+            "baseUnitDescription": "second",
+            "baseUnitConversionFactor": 3600
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/A2B5-E0F1-B0F3/skus/84C4-64DC-7AE8",
+      "skuId": "84C4-64DC-7AE8",
+      "description": "Memorystore for Valkey: AOF Storage Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "GBy.h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 547950}
+              }
+            ],
+            "usageUnitDescription": "gigabyte hour",
+            "baseUnit": "By.h",
+            "baseUnitDescription": "byte hour",
+            "baseUnitConversionFactor": 1000000000
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/9C2E-5AAC-D058/skus/51C9-83DD-1F83",
+      "skuId": "51C9-83DD-1F83",
+      "description": "Custom Core M1 Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore for Memcached",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 50000000}
+              }
+            ],
+            "usageUnitDescription": "hour",
+            "baseUnit": "s",
+            "baseUnitDescription": "second",
+            "baseUnitConversionFactor": 3600
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/9C2E-5AAC-D058/skus/EB18-89D1-036F",
+      "skuId": "EB18-89D1-036F",
+      "description": "Custom RAM M1 Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore for Memcached",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 4400000}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitDescription": "byte hour",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/9C2E-5AAC-D058/skus/AF84-AD5F-E9AC",
+      "skuId": "AF84-AD5F-E9AC",
+      "description": "Custom RAM M2 Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Memorystore for Memcached",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "Memorystore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-11-01T00:00:00Z",
+          "summary": "",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 8900000}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitDescription": "byte hour",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    }
+  ],
+  "nextPageToken": ""
+}
