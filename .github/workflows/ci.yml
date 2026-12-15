@@ -18,3 +18,45 @@ jobs:
           go-version-file: 'go.mod'
       - run: make check
       - run: make validate-example
+
+  mark-tasks-completed:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: mark-tasks-completed
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Mark tasks whose connector was changed
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+
+          changed=$(git diff --name-only "$BEFORE" "$GITHUB_SHA")
+
+          marked=()
+          for task in tasks/*/TASK.md; do
+            target=$(sed -n 's/^target_connector:[[:space:]]*//p' "$task" | head -n 1)
+            [ -n "$target" ] || continue
+            grep -q "^${target%/}/" <<< "$changed" || continue
+            grep -qx '# COMPLETED' "$task" && continue
+            awk '{ print } /^---$/ && ++fences == 2 { print "# COMPLETED" }' "$task" > "$task.tmp"
+            mv "$task.tmp" "$task"
+            marked+=("$(basename "$(dirname "$task")")")
+          done
+
+          [ ${#marked[@]} -gt 0 ] || exit 0
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add tasks
+          git commit -m "chore(tasks): mark ${marked[*]} completed" -m "Merged in $GITHUB_SHA."
+          git pull --rebase origin main
+          git push origin HEAD:main
