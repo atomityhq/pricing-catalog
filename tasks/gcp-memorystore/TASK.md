@@ -5,6 +5,7 @@ service: memorystore
 difficulty: medium
 target_connector: connectors/gcp/memorystore/
 ---
+# COMPLETED
 
 # Google Cloud Memorystore Pricing Connector
 
