@@ -5,6 +5,7 @@ service: efs
 difficulty: easy
 target_connector: connectors/aws/efs/
 ---
+# COMPLETED
 
 # Amazon EFS Pricing Connector
 
