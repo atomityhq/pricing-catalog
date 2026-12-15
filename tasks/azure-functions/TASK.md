@@ -5,6 +5,7 @@ service: functions
 difficulty: medium
 target_connector: connectors/azure/functions/
 ---
+# COMPLETED
 
 # Azure Functions Pricing Connector
 
