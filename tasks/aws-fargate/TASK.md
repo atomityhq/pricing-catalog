@@ -5,6 +5,7 @@ service: fargate
 difficulty: medium
 target_connector: connectors/aws/fargate/
 ---
+# COMPLETED
 
 # AWS Fargate Pricing Connector
 
