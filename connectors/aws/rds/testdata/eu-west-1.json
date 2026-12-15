@@ -1,0 +1,154 @@
+{
+  "formatVersion": "v1.0",
+  "disclaimer": "This pricing list is for informational purposes only. All prices are subject to the additional terms included in the pricing pages on http://aws.amazon.com. All Free Tier prices are also subject to the terms included at https://aws.amazon.com/free/",
+  "offerCode": "AmazonRDS",
+  "version": "20261214210433",
+  "publicationDate": "2026-12-14T21:04:33Z",
+  "products": {
+    "XYQD28ZW9F55XZT8": {
+      "sku": "XYQD28ZW9F55XZT8",
+      "productFamily": "Database Instance",
+      "attributes": {
+        "servicecode": "AmazonRDS",
+        "location": "EU (Ireland)",
+        "locationType": "AWS Region",
+        "instanceType": "db.r7i.12xlarge",
+        "currentGeneration": "Yes",
+        "instanceFamily": "Memory optimized",
+        "vcpu": "48",
+        "physicalProcessor": "Intel Xeon Scalable (Sapphire Rapids 8488C)",
+        "memory": "384 GiB",
+        "storage": "EBS Only",
+        "networkPerformance": "18.75 Gbps",
+        "processorArchitecture": "x86",
+        "engineCode": "14",
+        "databaseEngine": "PostgreSQL",
+        "licenseModel": "No license required",
+        "deploymentOption": "Single-AZ",
+        "usagetype": "EU-InstanceUsage:db.r7i.12xl",
+        "operation": "CreateDBInstance:0014",
+        "instanceTypeFamily": "R7i",
+        "normalizationSizeFactor": "96",
+        "regionCode": "eu-west-1",
+        "servicename": "Amazon Relational Database Service",
+        "unbundledLicensing": "FALSE"
+      }
+    }
+  },
+  "terms": {
+    "OnDemand": {
+      "XYQD28ZW9F55XZT8": {
+        "XYQD28ZW9F55XZT8.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "XYQD28ZW9F55XZT8",
+          "effectiveDate": "2026-12-01T00:00:00Z",
+          "priceDimensions": {
+            "XYQD28ZW9F55XZT8.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "XYQD28ZW9F55XZT8.JRTCKXETXF.6YS6EN2CT7",
+              "description": "USD 6.72 per RDS db.r7i.12xlarge Single-AZ instance hour (or partial hour) running PostgreSQL",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "6.7200000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      }
+    },
+    "Reserved": {
+      "XYQD28ZW9F55XZT8": {
+        "XYQD28ZW9F55XZT8.HU7G6KETJZ": {
+          "offerTermCode": "HU7G6KETJZ",
+          "sku": "XYQD28ZW9F55XZT8",
+          "effectiveDate": "2026-12-14T21:06:04Z",
+          "priceDimensions": {
+            "XYQD28ZW9F55XZT8.HU7G6KETJZ.6YS6EN2CT7": {
+              "rateCode": "XYQD28ZW9F55XZT8.HU7G6KETJZ.6YS6EN2CT7",
+              "description": "PostgreSQL, db.r7i.12xl reserved instance applied",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "2.1840000000"
+              },
+              "appliesTo": []
+            },
+            "XYQD28ZW9F55XZT8.HU7G6KETJZ.2TG2D8R56U": {
+              "rateCode": "XYQD28ZW9F55XZT8.HU7G6KETJZ.2TG2D8R56U",
+              "description": "Upfront Fee",
+              "unit": "Quantity",
+              "pricePerUnit": {
+                "USD": "19132"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {
+            "LeaseContractLength": "1yr",
+            "PurchaseOption": "Partial Upfront",
+            "OfferingClass": "standard"
+          }
+        },
+        "XYQD28ZW9F55XZT8.4NA7Y494T4": {
+          "offerTermCode": "4NA7Y494T4",
+          "sku": "XYQD28ZW9F55XZT8",
+          "effectiveDate": "2026-12-14T21:06:03Z",
+          "priceDimensions": {
+            "XYQD28ZW9F55XZT8.4NA7Y494T4.6YS6EN2CT7": {
+              "rateCode": "XYQD28ZW9F55XZT8.4NA7Y494T4.6YS6EN2CT7",
+              "description": "PostgreSQL, db.r7i.12xl reserved instance applied",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "4.5020000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {
+            "LeaseContractLength": "1yr",
+            "PurchaseOption": "No Upfront",
+            "OfferingClass": "standard"
+          }
+        },
+        "XYQD28ZW9F55XZT8.6QCMYABX3D": {
+          "offerTermCode": "6QCMYABX3D",
+          "sku": "XYQD28ZW9F55XZT8",
+          "effectiveDate": "2026-12-14T21:06:03Z",
+          "priceDimensions": {
+            "XYQD28ZW9F55XZT8.6QCMYABX3D.6YS6EN2CT7": {
+              "rateCode": "XYQD28ZW9F55XZT8.6QCMYABX3D.6YS6EN2CT7",
+              "description": "PostgreSQL, db.r7i.12xl reserved instance applied",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "0.0000000000"
+              },
+              "appliesTo": []
+            },
+            "XYQD28ZW9F55XZT8.6QCMYABX3D.2TG2D8R56U": {
+              "rateCode": "XYQD28ZW9F55XZT8.6QCMYABX3D.2TG2D8R56U",
+              "description": "Upfront Fee",
+              "unit": "Quantity",
+              "pricePerUnit": {
+                "USD": "37090"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {
+            "LeaseContractLength": "1yr",
+            "PurchaseOption": "All Upfront",
+            "OfferingClass": "standard"
+          }
+        }
+      }
+    }
+  }
+}
