@@ -1,0 +1,29 @@
+{
+  "BillingCurrency": "EUR",
+  "Items": [
+    {
+      "currencyCode": "EUR",
+      "tierMinimumUnits": 0.0,
+      "retailPrice": 0.1613,
+      "unitPrice": 0.1613,
+      "armRegionName": "koreacentral",
+      "location": "KR Central",
+      "effectiveStartDate": "2025-06-01T00:00:00Z",
+      "meterId": "0007ad0a-0c37-594e-985a-93bc751daeff",
+      "meterName": "X1 Cache Instance",
+      "productId": "DZH318Z0LKL8",
+      "skuId": "DZH318Z0LKL8/00HB",
+      "productName": "Azure Managed Redis - Compute Optimized",
+      "skuName": "X1",
+      "serviceName": "Redis Cache",
+      "serviceId": "DZH314LP4PZS",
+      "serviceFamily": "Databases",
+      "unitOfMeasure": "1 Hour",
+      "type": "Consumption",
+      "isPrimaryMeterRegion": true,
+      "armSkuName": "Azure_Managed_Redis_Compute_Optimized_X1"
+    }
+  ],
+  "NextPageLink": null,
+  "Count": 1
+}
