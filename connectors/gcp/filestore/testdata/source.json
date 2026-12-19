@@ -1,0 +1,494 @@
+{
+  "skus": [
+    {
+      "name": "services/D97E-AB26-5D95/skus/B315-A685-9DC4",
+      "skuId": "B315-A685-9DC4",
+      "description": "Filestore Capacity Basic HDD (Standard) Iowa/South Carolina/Oregon",
+      "category": {
+        "serviceDisplayName": "Cloud Filestore",
+        "resourceFamily": "Storage",
+        "resourceGroup": "Filestore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1", "us-east1", "us-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-01-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 219178}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitDescription": "byte hour",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/D97E-AB26-5D95/skus/559A-0506-7B0A",
+      "skuId": "559A-0506-7B0A",
+      "description": "Filestore Capacity Basic HDD (Standard) Belgium/Netherlands/Finland",
+      "category": {
+        "serviceDisplayName": "Cloud Filestore",
+        "resourceFamily": "Storage",
+        "resourceGroup": "Filestore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["europe-west1", "europe-west4", "europe-north1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-01-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 246575}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/D97E-AB26-5D95/skus/A511-3202-0505",
+      "skuId": "A511-3202-0505",
+      "description": "Filestore Capacity Basic SSD (Premium) Iowa/South Carolina/Oregon",
+      "category": {
+        "serviceDisplayName": "Cloud Filestore",
+        "resourceFamily": "Storage",
+        "resourceGroup": "Filestore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1", "us-east1", "us-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-01-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 410959}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/D97E-AB26-5D95/skus/8AB2-AD61-DBDD",
+      "skuId": "8AB2-AD61-DBDD",
+      "description": "Filestore Capacity Zonal and High Scale Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Filestore",
+        "resourceFamily": "Storage",
+        "resourceGroup": "Filestore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-01-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 342466}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/D97E-AB26-5D95/skus/0413-DF42-2B69",
+      "skuId": "0413-DF42-2B69",
+      "description": "Filestore Capacity Regional and Enterprise Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Filestore",
+        "resourceFamily": "Storage",
+        "resourceGroup": "Filestore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-01-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 616438}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/D97E-AB26-5D95/skus/FD1C-8961-246E",
+      "skuId": "FD1C-8961-246E",
+      "description": "Filestore Instance Capacity Zonal Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Filestore",
+        "resourceFamily": "Storage",
+        "resourceGroup": "Filestore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-01-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 164384}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/D97E-AB26-5D95/skus/CF86-5E0A-7C29",
+      "skuId": "CF86-5E0A-7C29",
+      "description": "Filestore Instance Count Zonal Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Filestore",
+        "resourceFamily": "Storage",
+        "resourceGroup": "Filestore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-01-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "h",
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 27397260}
+              }
+            ],
+            "usageUnitDescription": "hour",
+            "baseUnit": "s",
+            "baseUnitConversionFactor": 3600
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/D97E-AB26-5D95/skus/4B2B-90EB-B3B2",
+      "skuId": "4B2B-90EB-B3B2",
+      "description": "Filestore Instance IOPS Zonal Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Filestore",
+        "resourceFamily": "Storage",
+        "resourceGroup": "Filestore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-01-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "h",
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 19863}
+              }
+            ],
+            "usageUnitDescription": "hour",
+            "baseUnit": "s",
+            "baseUnitConversionFactor": 3600
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/D97E-AB26-5D95/skus/FDF2-FAE1-4568",
+      "skuId": "FDF2-FAE1-4568",
+      "description": "Filestore Instance Capacity Regional Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Filestore",
+        "resourceFamily": "Storage",
+        "resourceGroup": "Filestore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-01-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 287671}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/D97E-AB26-5D95/skus/9001-EC79-32DB",
+      "skuId": "9001-EC79-32DB",
+      "description": "Filestore Instance Count Regional Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Filestore",
+        "resourceFamily": "Storage",
+        "resourceGroup": "Filestore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-01-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "h",
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 54794521}
+              }
+            ],
+            "usageUnitDescription": "hour",
+            "baseUnit": "s",
+            "baseUnitConversionFactor": 3600
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/D97E-AB26-5D95/skus/AE97-D0EE-14FC",
+      "skuId": "AE97-D0EE-14FC",
+      "description": "Filestore Instance IOPS Regional Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Filestore",
+        "resourceFamily": "Storage",
+        "resourceGroup": "Filestore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-01-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "h",
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 36986}
+              }
+            ],
+            "usageUnitDescription": "hour",
+            "baseUnit": "s",
+            "baseUnitConversionFactor": 3600
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/D97E-AB26-5D95/skus/6DC6-2CAA-F404",
+      "skuId": "6DC6-2CAA-F404",
+      "description": "Filestore Backup Usage Iowa/South Carolina/Oregon",
+      "category": {
+        "serviceDisplayName": "Cloud Filestore",
+        "resourceFamily": "Storage",
+        "resourceGroup": "Filestore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1", "us-east1", "us-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-01-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 109589}
+              }
+            ],
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.h",
+            "baseUnitConversionFactor": 1073741824
+          },
+          "aggregationInfo": {
+            "aggregationLevel": "ACCOUNT",
+            "aggregationInterval": "MONTHLY",
+            "aggregationCount": 1
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    },
+    {
+      "name": "services/D97E-AB26-5D95/skus/0EEC-A626-9F25",
+      "skuId": "0EEC-A626-9F25",
+      "description": "Filestore Backup Early deletion",
+      "category": {
+        "serviceDisplayName": "Cloud Filestore",
+        "resourceFamily": "Storage",
+        "resourceGroup": "Filestore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["global"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-01-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 50000000}
+              }
+            ]
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "GLOBAL"}
+    },
+    {
+      "name": "services/D97E-AB26-5D95/skus/AGENT-VOL-OUT",
+      "skuId": "AGENT-VOL-OUT",
+      "description": "Filestore Agent Volume Hot Capacity Iowa",
+      "category": {
+        "serviceDisplayName": "Cloud Filestore",
+        "resourceFamily": "Storage",
+        "resourceGroup": "Filestore",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-01-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "tieredRates": [
+              {
+                "startUsageAmount": 0,
+                "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 410959}
+              }
+            ]
+          }
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": {"type": "REGIONAL"}
+    }
+  ]
+}
