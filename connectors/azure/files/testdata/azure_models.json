@@ -1,0 +1,33 @@
+{
+  "Items": [
+    {
+      "productName": "Premium Files",
+      "productId": "DZH318Z0BP6Q",
+      "skuName": "Premium LRS",
+      "skuId": "DZH318Z0BP6Q/000T",
+      "meterName": "Premium LRS Provisioned",
+      "meterId": "644601c4-61d9-4419-a657-1cfbf86402b4",
+      "armRegionName": "eastus",
+      "currencyCode": "USD",
+      "retailPrice": 0.16,
+      "unitOfMeasure": "1 GB/Month",
+      "tierMinimumUnits": 0,
+      "type": "Consumption"
+    },
+    {
+      "productName": "Azure Files Provisioned v2",
+      "productId": "test-product",
+      "skuName": "SSD LRS",
+      "skuId": "test-sku",
+      "meterName": "SSD LRS Provisioned Throughput MiBPS",
+      "meterId": "test-meter",
+      "armRegionName": "eastus",
+      "currencyCode": "USD",
+      "retailPrice": 5.4e-05,
+      "unitOfMeasure": "1/Hour",
+      "tierMinimumUnits": 0,
+      "type": "Consumption"
+    }
+  ],
+  "NextPageLink": null
+}

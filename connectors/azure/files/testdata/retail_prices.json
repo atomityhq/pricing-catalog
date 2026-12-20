@@ -1,0 +1,21 @@
+{
+  "Items": [
+    {
+      "currencyCode": "USD",
+      "tierMinimumUnits": 0.0,
+      "retailPrice": 0.0287,
+      "armRegionName": "eastus",
+      "productName": "Files v2",
+      "productId": "DZH318Z0BP09",
+      "skuName": "Hot LRS",
+      "skuId": "DZH318Z0BP09/008P",
+      "meterName": "Hot LRS Data Stored",
+      "meterId": "dac07b23-537b-464f-b622-81c9698e20e8",
+      "unitOfMeasure": "1 GB/Month",
+      "type": "Consumption",
+      "serviceName": "Storage",
+      "effectiveStartDate": "2020-05-01T00:00:00Z"
+    }
+  ],
+  "NextPageLink": null
+}
