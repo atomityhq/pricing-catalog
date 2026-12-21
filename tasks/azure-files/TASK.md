@@ -5,6 +5,7 @@ service: files
 difficulty: medium
 target_connector: connectors/azure/files/
 ---
+# COMPLETED
 
 # Azure Files Pricing Connector
 
