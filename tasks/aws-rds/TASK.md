@@ -5,6 +5,7 @@ service: rds
 difficulty: hard
 target_connector: connectors/aws/rds/
 ---
+# COMPLETED
 
 # Amazon RDS Pricing Connector
 
