@@ -5,6 +5,7 @@ service: object-storage
 difficulty: medium
 target_connector: connectors/ovhcloud/object-storage/
 ---
+# COMPLETED
 
 # OVHcloud Object Storage Pricing Connector
 
