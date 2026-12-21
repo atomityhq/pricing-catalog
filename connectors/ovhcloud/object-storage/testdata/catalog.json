@@ -1,0 +1,2170 @@
+{
+  "locale": {
+    "currencyCode": "EUR",
+    "subsidiary": "FR",
+    "taxRate": 20
+  },
+  "addons": [
+    {
+      "planCode": "storage-api-call.consumption",
+      "invoiceName": "storage-api-call",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 0,
+          "formattedPrice": "0.00 €",
+          "tax": 0,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": null
+    },
+    {
+      "planCode": "bandwidth_storage-standard_in.consumption",
+      "invoiceName": "bandwidth_storage-standard_in",
+      "addonFamilies": [],
+      "product": "publiccloud-bandwidth-storage-in",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 0,
+          "formattedPrice": "0.00 €",
+          "tax": 0,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Standard object storage - S3 API",
+          "name": "bandwidth-instance-in",
+          "price": {
+            "display": {
+              "value": "included"
+            }
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "coldarchive.archive.hour.consumption",
+      "invoiceName": "Cold Archive storage",
+      "addonFamilies": [],
+      "product": "publiccloud-coldarchive-archive",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "price for one hour",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 176,
+          "formattedPrice": "0.00 €",
+          "tax": 35,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Storage - Cold Archive",
+          "name": "coldarchive.archive.hour",
+          "price": {
+            "interval": "PT1H",
+            "precision": 8,
+            "unit": "GiB*h"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "storage-high-perf.consumption",
+      "invoiceName": "storage-high-perf",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 2500,
+          "formattedPrice": "0.00 €",
+          "tax": 500,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "High Performance Object Storage",
+          "name": "high-storage-replicated",
+          "price": {
+            "interval": "PT1H",
+            "precision": 8,
+            "unit": "GiB*h"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "storage-standard.consumption.LZ.AF",
+      "invoiceName": "storage-standard",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 4932,
+          "formattedPrice": "0.00 €",
+          "tax": 986,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Standard object storage - S3 API",
+          "name": "high-storage-replicated",
+          "price": {
+            "interval": "PT1H",
+            "precision": 8,
+            "unit": "GiB*h"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "storage-standard.consumption",
+      "invoiceName": "storage-standard",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 972,
+          "formattedPrice": "0.00 €",
+          "tax": 194,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Standard object storage - S3 API",
+          "name": "high-storage-replicated",
+          "price": {
+            "interval": "PT1H",
+            "precision": 8,
+            "unit": "GiB*h"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "storage-standard.monthly.postpaid",
+      "invoiceName": "storage-standard",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "ping",
+        "prorataUnit": "hour",
+        "pingEndPolicy": "full"
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "monthly prices",
+          "interval": 1,
+          "intervalUnit": "month",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 700000,
+          "formattedPrice": "0.01 €",
+          "tax": 140000,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Standard object storage - S3 API",
+          "name": "high-storage-replicated",
+          "price": {
+            "interval": "P1M",
+            "precision": 4,
+            "unit": "M/GiB"
+          }
+        },
+        "tags": []
+      }
+    },
+    {
+      "planCode": "storage.consumption",
+      "invoiceName": "storage",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 1500,
+          "formattedPrice": "0.00 €",
+          "tax": 300,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [
+        {
+          "name": "region",
+          "isCustom": false,
+          "isMandatory": false,
+          "values": [
+            "BHS1",
+            "BHS3",
+            "BHS5",
+            "DE1",
+            "GRA1",
+            "GRA3",
+            "GRA5",
+            "SBG1",
+            "SBG3",
+            "SBG5",
+            "SGP1",
+            "SYD1",
+            "UK1",
+            "WAW1"
+          ]
+        }
+      ],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Object Storage",
+          "name": "storage-replicated",
+          "price": {
+            "interval": "PT1H",
+            "precision": 6,
+            "unit": "GiB*h"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "storage-standard.consumption.LZ.EU",
+      "invoiceName": "storage-standard",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 2750,
+          "formattedPrice": "0.00 €",
+          "tax": 550,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Standard object storage - S3 API",
+          "name": "high-storage-replicated",
+          "price": {
+            "interval": "PT1H",
+            "precision": 8,
+            "unit": "GiB*h"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "retrieval_storage-standard-ia-3AZ.consumption",
+      "invoiceName": "storage-standard-ia",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 400000,
+          "formattedPrice": "0.00 €",
+          "tax": 80000,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Infrequent Access object storage",
+          "features": [
+            {
+              "name": "multi-az",
+              "value": "true"
+            }
+          ],
+          "name": "retrieval_storage-standard-ia-3AZ.consumption",
+          "price": {
+            "unit": "GiB",
+            "precision": 4,
+            "interval": "P1M"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "retrieval_storage-standard-ia.consumption",
+      "invoiceName": "storage-standard-ia",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 400000,
+          "formattedPrice": "0.00 €",
+          "tax": 80000,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Infrequent Access object storage",
+          "name": "retrieval_storage-standard-ia.consumption",
+          "price": {
+            "unit": "GiB",
+            "precision": 4,
+            "interval": "P1M"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "storage-standard-ia-3AZ.consumption",
+      "invoiceName": "storage-standard-ia",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 1301,
+          "formattedPrice": "0.00 €",
+          "tax": 260,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "name": "storage-standard-ia.consumption",
+          "brickSubtype": "Infrequent Access object storage",
+          "features": [
+            {
+              "name": "multi-az",
+              "value": "true"
+            }
+          ],
+          "price": {
+            "interval": "PT1H",
+            "precision": 8,
+            "unit": "GiB*h"
+          }
+        },
+        "tags": [
+          "active",
+          "multiple-pricings",
+          "is_top"
+        ]
+      }
+    },
+    {
+      "planCode": "storage-standard-ia.consumption",
+      "invoiceName": "storage-standard-ia",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 548,
+          "formattedPrice": "0.00 €",
+          "tax": 109,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "name": "storage-standard-ia.consumption",
+          "brickSubtype": "Infrequent Access object storage",
+          "price": {
+            "interval": "PT1H",
+            "precision": 8,
+            "unit": "GiB*h"
+          }
+        },
+        "tags": [
+          "active",
+          "multiple-pricings",
+          "is_top"
+        ]
+      }
+    },
+    {
+      "planCode": "storage-standard.consumption.LZ",
+      "invoiceName": "storage-standard",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 972,
+          "formattedPrice": "0.00 €",
+          "tax": 194,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Standard object storage - S3 API",
+          "name": "high-storage-replicated",
+          "price": {
+            "interval": "PT1H",
+            "precision": 8,
+            "unit": "GiB*h"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "earlydelete_storage-standard-ia-3AZ.consumption",
+      "invoiceName": "storage-standard-ia",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 1301,
+          "formattedPrice": "0.00 €",
+          "tax": 260,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": null
+    },
+    {
+      "planCode": "earlydelete_storage-standard-ia.consumption",
+      "invoiceName": "storage-standard-ia",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 548,
+          "formattedPrice": "0.00 €",
+          "tax": 109,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": null
+    },
+    {
+      "planCode": "deep-archive-restore-3AZ.consumption",
+      "invoiceName": "storage-deep-archive restore object fees",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 900000,
+          "formattedPrice": "0.01 €",
+          "tax": 180000,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Storage - Cold Archive V2",
+          "name": "retrieval_storage-standard-ia-3AZ.consumption",
+          "price": {
+            "interval": "P1M",
+            "precision": 3,
+            "unit": "GiB"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "earlydelete_storage-deep-archive-3AZ.consumption",
+      "invoiceName": "storage-deep-archive early delete fees 3AZ",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 228,
+          "formattedPrice": "0.00 €",
+          "tax": 45,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": null
+    },
+    {
+      "planCode": "storage-deep-archive-3AZ.consumption",
+      "invoiceName": "storage-deep-archive",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 228,
+          "formattedPrice": "0.00 €",
+          "tax": 45,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Storage - Cold Archive V2",
+          "name": "storage-replicated",
+          "price": {
+            "interval": "PT1H",
+            "precision": 8,
+            "unit": "GiB*h"
+          }
+        },
+        "tags": [
+          "active",
+          "is_top"
+        ]
+      }
+    },
+    {
+      "planCode": "restored-storage_storage-standard.consumption",
+      "invoiceName": "restored objects storage fees",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 972,
+          "formattedPrice": "0.00 €",
+          "tax": 194,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": null
+    },
+    {
+      "planCode": "bandwidth_storage-high-perf_out.consumption",
+      "invoiceName": "bandwidth_storage-high-perf_out",
+      "addonFamilies": [],
+      "product": "publiccloud-bandwidth-storage-out",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 0,
+          "formattedPrice": "0.00 €",
+          "tax": 0,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "High Performance Object Storage",
+          "name": "bandwidth-instance-out",
+          "price": {
+            "display": {
+              "value": "included"
+            },
+            "interval": "P1M",
+            "precision": 4,
+            "unit": "GiB"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "bandwidth_storage-standard-3AZ_out.consumption",
+      "invoiceName": "bandwidth_storage-standard_out",
+      "addonFamilies": [],
+      "product": "publiccloud-bandwidth-storage-out",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 0,
+          "formattedPrice": "0.00 €",
+          "tax": 0,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Standard object storage - S3 API - 3AZ",
+          "features": [
+            {
+              "name": "multi-az",
+              "value": "true"
+            }
+          ],
+          "name": "bandwidth_storage-standard-3AZ_out.consumption",
+          "price": {
+            "display": {
+              "value": "included"
+            },
+            "interval": "P1M",
+            "precision": 4,
+            "unit": "GiB"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "bandwidth_storage-standard-ia-3AZ_out.consumption",
+      "invoiceName": "bandwidth_storage_standard_ia_3AZ_out",
+      "addonFamilies": [],
+      "product": "publiccloud-bandwidth-storage-out",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 0,
+          "formattedPrice": "0.00 €",
+          "tax": 0,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Infrequent Access object storage",
+          "features": [
+            {
+              "name": "multi-az",
+              "value": "true"
+            }
+          ],
+          "name": "bandwidth_storage-standard-3AZ_out.consumption",
+          "price": {
+            "display": {
+              "value": "included"
+            },
+            "interval": "P1M",
+            "precision": 4,
+            "unit": "GiB"
+          }
+        },
+        "tags": [
+          "active",
+          "is_top"
+        ]
+      }
+    },
+    {
+      "planCode": "bandwidth_storage-standard-ia_out.consumption",
+      "invoiceName": "bandwidth_storage-standard-ia_out",
+      "addonFamilies": [],
+      "product": "publiccloud-bandwidth-storage-out",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 0,
+          "formattedPrice": "0.00 €",
+          "tax": 0,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Infrequent Access object storage",
+          "name": "bandwidth-instance-out",
+          "price": {
+            "display": {
+              "value": "included"
+            },
+            "interval": "P1M",
+            "precision": 4,
+            "unit": "GiB"
+          }
+        },
+        "tags": [
+          "active",
+          "active",
+          "is_top"
+        ]
+      }
+    },
+    {
+      "planCode": "bandwidth_storage-standard_out.consumption.LZ.AF",
+      "invoiceName": "bandwidth_storage-standard_out",
+      "addonFamilies": [],
+      "product": "publiccloud-bandwidth-storage-out",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 0,
+          "formattedPrice": "0.00 €",
+          "tax": 0,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Standard object storage - S3 API",
+          "name": "bandwidth-instance-out",
+          "price": {
+            "display": {
+              "value": "included"
+            },
+            "interval": "P1M",
+            "precision": 4,
+            "unit": "GiB"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "bandwidth_storage-standard_out.consumption.LZ.EU",
+      "invoiceName": "bandwidth_storage-standard_out",
+      "addonFamilies": [],
+      "product": "publiccloud-bandwidth-storage-out",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 0,
+          "formattedPrice": "0.00 €",
+          "tax": 0,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Standard object storage - S3 API",
+          "name": "bandwidth-instance-out",
+          "price": {
+            "display": {
+              "value": "included"
+            },
+            "interval": "P1M",
+            "precision": 4,
+            "unit": "GiB"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "bandwidth_storage-standard_out.consumption.LZ",
+      "invoiceName": "bandwidth_storage-standard_out",
+      "addonFamilies": [],
+      "product": "publiccloud-bandwidth-storage-out",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 0,
+          "formattedPrice": "0.00 €",
+          "tax": 0,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Standard object storage - S3 API",
+          "name": "bandwidth-instance-out",
+          "price": {
+            "display": {
+              "value": "included"
+            },
+            "interval": "P1M",
+            "precision": 4,
+            "unit": "GiB"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "bandwidth_storage-standard_out.consumption",
+      "invoiceName": "bandwidth_storage-standard_out",
+      "addonFamilies": [],
+      "product": "publiccloud-bandwidth-storage-out",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 0,
+          "formattedPrice": "0.00 €",
+          "tax": 0,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Standard object storage - S3 API",
+          "name": "bandwidth-instance-out",
+          "price": {
+            "display": {
+              "value": "included"
+            },
+            "interval": "P1M",
+            "precision": 4,
+            "unit": "GiB"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "bandwidth_storage-glacier-ir-3AZ_out.consumption",
+      "invoiceName": "bandwidth_storage_standard_ia_3AZ_out",
+      "addonFamilies": [],
+      "product": "publiccloud-bandwidth-storage-out",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 0,
+          "formattedPrice": "0.00 €",
+          "tax": 0,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Active Archive Object Storage",
+          "features": [
+            {
+              "name": "multi-az",
+              "value": "true"
+            }
+          ],
+          "name": "bandwidth_storage-standard-3AZ_out.consumption",
+          "price": {
+            "display": {
+              "value": "included"
+            },
+            "interval": "P1M",
+            "precision": 4,
+            "unit": "GiB"
+          }
+        },
+        "tags": [
+          "active",
+          "is_top"
+        ]
+      }
+    },
+    {
+      "planCode": "bandwidth_storage-glacier-ir_out.consumption",
+      "invoiceName": "bandwidth_storage-glacier-ir_out",
+      "addonFamilies": [],
+      "product": "publiccloud-bandwidth-storage-out",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 0,
+          "formattedPrice": "0.00 €",
+          "tax": 0,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": null
+    },
+    {
+      "planCode": "earlydelete_storage-glacier-ir-3AZ.consumption",
+      "invoiceName": "storage-glacier-ir",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 617,
+          "formattedPrice": "0.00 €",
+          "tax": 123,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": null
+    },
+    {
+      "planCode": "retrieval_storage-glacier-ir-3AZ.consumption",
+      "invoiceName": "storage-glacier-ir",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 1800000,
+          "formattedPrice": "0.02 €",
+          "tax": 360000,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Active Archive Object Storage",
+          "features": [
+            {
+              "name": "multi-az",
+              "value": "true"
+            }
+          ],
+          "name": "retrieval_storage-standard-ia-3AZ.consumption",
+          "price": {
+            "unit": "GiB",
+            "precision": 4,
+            "interval": "P1M"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "storage-glacier-ir-3AZ.consumption",
+      "invoiceName": "storage-glacier-ir",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 617,
+          "formattedPrice": "0.00 €",
+          "tax": 123,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "name": "storage-standard-ia.consumption",
+          "brickSubtype": "Active Archive Object Storage",
+          "features": [
+            {
+              "name": "multi-az",
+              "value": "true"
+            }
+          ],
+          "price": {
+            "interval": "PT1H",
+            "precision": 8,
+            "unit": "GiB*h"
+          }
+        },
+        "tags": [
+          "active",
+          "multiple-pricings",
+          "is_top"
+        ]
+      }
+    },
+    {
+      "planCode": "storage-glacier-ir.consumption",
+      "invoiceName": "storage-glacier-ir",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 617,
+          "formattedPrice": "0.00 €",
+          "tax": 123,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": null
+    },
+    {
+      "planCode": "storage-standard-3AZ.consumption",
+      "invoiceName": "storage-standard",
+      "addonFamilies": [],
+      "product": "publiccloud-storage",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "hour",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": 37376000
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 1917,
+          "formattedPrice": "0.00 €",
+          "tax": 383,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        },
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 37376001,
+            "max": 373760000
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 1712,
+          "formattedPrice": "0.00 €",
+          "tax": 342,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        },
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 373760001,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 1506,
+          "formattedPrice": "0.00 €",
+          "tax": 301,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "storage",
+          "brickSubtype": "Standard object storage - S3 API - 3AZ",
+          "features": [
+            {
+              "name": "multi-az",
+              "value": "true"
+            }
+          ],
+          "name": "storage-standard-3AZ.consumption",
+          "price": {
+            "interval": "PT1H",
+            "precision": 8,
+            "unit": "GiB*h",
+            "display": {
+              "value": "free"
+            }
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    },
+    {
+      "planCode": "image.consumption",
+      "invoiceName": "image",
+      "addonFamilies": [],
+      "product": "publiccloud-image",
+      "pricingType": "consumption",
+      "consumptionConfiguration": {
+        "billingStrategy": "sum",
+        "prorataUnit": "second",
+        "pingEndPolicy": null
+      },
+      "pricings": [
+        {
+          "phase": 0,
+          "capacities": [
+            "consumption"
+          ],
+          "commitment": 0,
+          "description": "hourly prices",
+          "interval": 0,
+          "intervalUnit": "none",
+          "quantity": {
+            "min": 1,
+            "max": null
+          },
+          "repeat": {
+            "min": 1,
+            "max": null
+          },
+          "price": 1500,
+          "formattedPrice": "0.00 €",
+          "tax": 300,
+          "mode": "default",
+          "strategy": "tiered",
+          "mustBeCompleted": false,
+          "type": "consumption",
+          "promotions": [],
+          "engagementConfiguration": null
+        }
+      ],
+      "configurations": [
+        {
+          "name": "region",
+          "isCustom": false,
+          "isMandatory": false,
+          "values": [
+            "BHS1",
+            "BHS3",
+            "BHS5",
+            "DE1",
+            "GRA1",
+            "GRA3",
+            "GRA5",
+            "SBG1",
+            "SBG3",
+            "SBG5",
+            "SGP1",
+            "SYD1",
+            "UK1",
+            "WAW1"
+          ]
+        }
+      ],
+      "family": null,
+      "blobs": {
+        "commercial": {
+          "brick": "image",
+          "brickSubtype": null,
+          "name": "private-image",
+          "price": {
+            "interval": "PT1H",
+            "precision": 6,
+            "unit": "GiB*h"
+          }
+        },
+        "tags": [
+          "active"
+        ]
+      }
+    }
+  ]
+}
