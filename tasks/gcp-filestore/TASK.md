@@ -5,6 +5,7 @@ service: filestore
 difficulty: easy
 target_connector: connectors/gcp/filestore/
 ---
+# COMPLETED
 
 # Google Cloud Filestore Pricing Connector
 
