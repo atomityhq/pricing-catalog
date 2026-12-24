@@ -2,6 +2,7 @@ package azurevirtualmachines
 
 import (
 	"fmt"
+	"maps"
 	"math/big"
 	"regexp"
 	"strconv"
@@ -26,6 +27,9 @@ const (
 	modelSpot        = "spot"
 	modelLowPriority = "low_priority"
 	modelDevTest     = "dev_test"
+	modelReserved    = "reserved"
+	// modelCommitted is a savings plan: a commitment to hourly spend.
+	modelCommitted = "committed"
 )
 
 // Values of the "deployment" dimension: Azure lists all three under the
@@ -40,30 +44,39 @@ const (
 // for example "Virtual Machines NCCadsv5 Srs Win".
 var windowsProduct = regexp.MustCompile(`\bWin(dows)?\b`)
 
-// normalize converts API rows into canonical records. One bad row fails the
-// whole run: skipping it would silently publish an incomplete catalog.
+// termPattern matches reservation and savings plan terms such as "3 Years".
+var termPattern = regexp.MustCompile(`^([1-9][0-9]*) Years?$`)
+
+// normalize converts API rows into canonical records. One row can produce
+// several records, because savings plan rates are nested inside pay-as-you-go
+// rows. One bad row fails the whole run: skipping it would silently publish an
+// incomplete catalog.
 func normalize(items []priceItem) ([]catalog.PricingRecord, error) {
 	records := make([]catalog.PricingRecord, 0, len(items))
 	for i, item := range items {
-		// Reservation rows need different price handling and are not
-		// supported yet.
-		if item.Type == "Reservation" {
-			continue
-		}
-
-		record, err := normalizeConsumption(item)
+		itemRecords, err := normalizeItem(item)
 		if err != nil {
 			return nil, fmt.Errorf("item %d (product %q, sku %q, region %q): %w",
 				i, item.ProductName, item.SKUID, item.ARMRegionName, err)
 		}
-		records = append(records, record)
+		records = append(records, itemRecords...)
 	}
 	return records, nil
 }
 
-// normalizeConsumption handles pay-as-you-go rows, including Spot, Low
-// Priority and Dev/Test variants.
-func normalizeConsumption(item priceItem) (catalog.PricingRecord, error) {
+func normalizeItem(item priceItem) ([]catalog.PricingRecord, error) {
+	record, err := baseRecord(item)
+	if err != nil {
+		return nil, err
+	}
+	if item.Type == "Reservation" {
+		return reservationRecord(item, record)
+	}
+	return consumptionRecords(item, record)
+}
+
+// baseRecord fills in everything that does not depend on the purchase model.
+func baseRecord(item priceItem) (catalog.PricingRecord, error) {
 	required := []struct{ field, value string }{
 		{"productName", item.ProductName},
 		{"productId", item.ProductID},
@@ -79,14 +92,8 @@ func normalizeConsumption(item priceItem) (catalog.PricingRecord, error) {
 		}
 	}
 
-	priority := priorityOf(item.SKUName)
-	model, err := purchaseModelOf(item.Type, priority)
-	if err != nil {
-		return catalog.PricingRecord{}, err
-	}
-
-	// Every VM price is hourly. Anything else means the source changed and the
-	// mapping has to be reviewed.
+	// Every VM row says "1 Hour". Anything else means the source changed and
+	// the mapping has to be reviewed.
 	if item.UnitOfMeasure != "1 Hour" {
 		return catalog.PricingRecord{}, fmt.Errorf("unsupported unitOfMeasure %q", item.UnitOfMeasure)
 	}
@@ -111,16 +118,86 @@ func normalizeConsumption(item priceItem) (catalog.PricingRecord, error) {
 		ProviderProductID: item.ProductID,
 		ProviderSKUID:     item.SKUID,
 		Region:            strings.ToLower(item.ARMRegionName),
-		PurchaseModel:     model,
 		BillingUnit:       billingUnitHour,
 		PricingDimension:  pricingDimension,
-		Dimensions:        dimensionsOf(item, priority),
 		Price:             catalog.Money{Amount: item.RetailPrice.String(), Currency: item.CurrencyCode},
 		EffectiveFrom:     effectiveFrom,
 		EffectiveTo:       effectiveTo,
 		Source:            catalog.Source{Type: sourceType, URL: sourceURL},
 		Attributes:        attributesOf(item),
 	}, nil
+}
+
+// consumptionRecords returns the pay-as-you-go record (on-demand, Spot, Low
+// Priority or Dev/Test) followed by one record per savings plan rate.
+func consumptionRecords(item priceItem, record catalog.PricingRecord) ([]catalog.PricingRecord, error) {
+	priority := priorityOf(item.SKUName)
+	model, err := purchaseModelOf(item.Type, priority)
+	if err != nil {
+		return nil, err
+	}
+	record.PurchaseModel = model
+	record.Dimensions = dimensionsOf(item, priority)
+
+	// A Dev/Test savings plan would be indistinguishable from a regular one.
+	if model == modelDevTest && len(item.SavingsPlan) > 0 {
+		return nil, fmt.Errorf("unexpected savings plan on a Dev/Test price")
+	}
+
+	records := []catalog.PricingRecord{record}
+	for _, plan := range item.SavingsPlan {
+		term, err := termOf(plan.Term)
+		if err != nil {
+			return nil, fmt.Errorf("savings plan: %w", err)
+		}
+		committed := record
+		committed.PurchaseModel = modelCommitted
+		committed.Price.Amount = plan.RetailPrice.String()
+		committed.Dimensions = maps.Clone(record.Dimensions)
+		committed.Dimensions["commitment_type"] = "savings_plan"
+		committed.Dimensions["commitment_term"] = term
+		records = append(records, committed)
+	}
+	return records, nil
+}
+
+// reservationRecord handles reserved instance rows.
+//
+// Azure reports unitOfMeasure "1 Hour" for them, but retailPrice is the total
+// for one instance over the whole term. The amount is kept exactly as published
+// and the billing unit states what it really covers.
+//
+// A reservation covers compute only, so no operating system is claimed: Windows
+// licences are billed separately.
+func reservationRecord(item priceItem, record catalog.PricingRecord) ([]catalog.PricingRecord, error) {
+	term, err := termOf(item.ReservationTerm)
+	if err != nil {
+		return nil, fmt.Errorf("reservationTerm: %w", err)
+	}
+	if priority := priorityOf(item.SKUName); priority != "regular" {
+		return nil, fmt.Errorf("unexpected %s reservation", priority)
+	}
+
+	record.PurchaseModel = modelReserved
+	record.BillingUnit = strings.Replace(term, "_", "-", 1)
+	record.Dimensions = map[string]string{
+		"deployment":       deploymentOf(item.ProductName),
+		"priority":         "regular",
+		"commitment_type":  "reservation",
+		"commitment_term":  term,
+		"software_license": "not_included",
+	}
+	record.Attributes["price_basis"] = "total_for_term"
+	return []catalog.PricingRecord{record}, nil
+}
+
+// termOf turns "1 Year" or "3 Years" into "1_year" or "3_year".
+func termOf(raw string) (string, error) {
+	m := termPattern.FindStringSubmatch(raw)
+	if m == nil {
+		return "", fmt.Errorf("unsupported term %q", raw)
+	}
+	return m[1] + "_year", nil
 }
 
 // priorityOf reads the capacity priority from the suffix of skuName.

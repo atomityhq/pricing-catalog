@@ -440,7 +440,77 @@
       "type": "DevTestConsumption",
       "isPrimaryMeterRegion": true,
       "armSkuName": "Standard_NCC40ads_H100_v5"
-    }
+    },
+  {
+    "currencyCode": "USD",
+    "tierMinimumUnits": 0.0,
+    "retailPrice": 0.266,
+    "unitPrice": 0.266,
+    "armRegionName": "westeurope",
+    "location": "EU West",
+    "effectiveStartDate": "2026-09-01T00:00:00Z",
+    "effectiveEndDate": "2027-01-31T23:59:00Z",
+    "meterId": "24babcf4-d119-5f72-9d9b-f08bfa4e449c",
+    "meterName": "DC4esv6",
+    "productId": "DZH318Z0M7Z3",
+    "skuId": "DZH318Z0M7Z3/0026",
+    "productName": "Virtual Machines DCesv6 Series",
+    "skuName": "DC4esv6",
+    "serviceName": "Virtual Machines",
+    "serviceId": "DZH313Z7MMC8",
+    "serviceFamily": "Compute",
+    "unitOfMeasure": "1 Hour",
+    "type": "Consumption",
+    "isPrimaryMeterRegion": true,
+    "armSkuName": "Standard_DC4es_v6",
+    "savingsPlan": [
+      {
+        "unitPrice": 0.1729,
+        "retailPrice": 0.1729,
+        "term": "3 Years"
+      },
+      {
+        "unitPrice": 0.2261,
+        "retailPrice": 0.2261,
+        "term": "1 Year"
+      }
+    ]
+  },
+  {
+    "currencyCode": "USD",
+    "tierMinimumUnits": 0.0,
+    "retailPrice": 0.45,
+    "unitPrice": 0.45,
+    "armRegionName": "westeurope",
+    "location": "EU West",
+    "effectiveStartDate": "2026-09-01T00:00:00Z",
+    "effectiveEndDate": "2027-01-31T23:59:00Z",
+    "meterId": "284e5161-6c22-5fe1-8202-6fc2c13c63e8",
+    "meterName": "DC4esv6",
+    "productId": "DZH318Z0M7Z0",
+    "skuId": "DZH318Z0M7Z0/0055",
+    "productName": "Virtual Machines DCesv6 Series Windows",
+    "skuName": "DC4esv6",
+    "serviceName": "Virtual Machines",
+    "serviceId": "DZH313Z7MMC8",
+    "serviceFamily": "Compute",
+    "unitOfMeasure": "1 Hour",
+    "type": "Consumption",
+    "isPrimaryMeterRegion": true,
+    "armSkuName": "Standard_DC4es_v6",
+    "savingsPlan": [
+      {
+        "unitPrice": 0.2925,
+        "retailPrice": 0.2925,
+        "term": "3 Years"
+      },
+      {
+        "unitPrice": 0.3825,
+        "retailPrice": 0.3825,
+        "term": "1 Year"
+      }
+    ]
+  }
   ],
   "NextPageLink": null
 }
