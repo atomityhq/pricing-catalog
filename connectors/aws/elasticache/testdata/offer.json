@@ -1,0 +1,611 @@
+{
+  "formatVersion": "v1.0",
+  "disclaimer": "This pricing list is for informational purposes only. All prices are subject to the additional terms included in the pricing pages on http://aws.amazon.com. All Free Tier prices are also subject to the terms included at https://aws.amazon.com/free/",
+  "offerCode": "AmazonElastiCache",
+  "version": "20261210175511",
+  "publicationDate": "2026-12-10T17:55:11Z",
+  "products": {
+    "AYXQHPEAR75KB3SD": {
+      "sku": "AYXQHPEAR75KB3SD",
+      "productFamily": "Storage Snapshot",
+      "attributes": {
+        "servicecode": "AmazonElastiCache",
+        "location": "Asia Pacific (Malaysia)",
+        "locationType": "AWS Region",
+        "cacheEngine": "Valkey",
+        "storageMedia": "Amazon S3",
+        "usagetype": "APS7-ElastiCache:BackupUsage:Valkey",
+        "operation": "CreateCacheSnapshot",
+        "regionCode": "ap-southeast-5",
+        "servicename": "Amazon ElastiCache"
+      }
+    },
+    "3RCMQJ2SRMSDWXN4": {
+      "sku": "3RCMQJ2SRMSDWXN4",
+      "productFamily": "ElastiCache Serverless",
+      "attributes": {
+        "servicecode": "AmazonElastiCache",
+        "location": "Africa (Cape Town)",
+        "locationType": "AWS Region",
+        "cacheEngine": "Valkey",
+        "usagetype": "AFS1-ElastiCacheProcessingUnits:Valkey",
+        "operation": "CreateServerlessCache",
+        "regionCode": "af-south-1",
+        "servicename": "Amazon ElastiCache"
+      }
+    },
+    "F4V68Y2QSDNAWT4P": {
+      "sku": "F4V68Y2QSDNAWT4P",
+      "productFamily": "Amazon ElastiCache Global Datastore",
+      "attributes": {
+        "servicecode": "AmazonElastiCache",
+        "location": "Europe (Spain)",
+        "locationType": "AWS Region",
+        "cacheEngine": "Valkey",
+        "transferType": "InterRegion Outbound",
+        "usagetype": "EUS2-ElastiCache-Out-Bytes",
+        "operation": "GlobalDatastore:Valkey",
+        "regionCode": "eu-south-2",
+        "servicename": "Amazon ElastiCache"
+      }
+    },
+    "563DHBH2Y8X6AKNM": {
+      "sku": "563DHBH2Y8X6AKNM",
+      "productFamily": "ElastiCache Serverless",
+      "attributes": {
+        "servicecode": "AmazonElastiCache",
+        "location": "US West (Oregon)",
+        "locationType": "AWS Region",
+        "cacheEngine": "Valkey",
+        "usagetype": "USW2-BackupUsage:Valkey",
+        "operation": "CreateServerlessCacheSnapshot",
+        "regionCode": "us-west-2",
+        "servicename": "Amazon ElastiCache"
+      }
+    },
+    "CSYRXDCZDY5NBDAC": {
+      "sku": "CSYRXDCZDY5NBDAC",
+      "productFamily": "ElastiCache Serverless",
+      "attributes": {
+        "servicecode": "AmazonElastiCache",
+        "location": "EU (Ireland)",
+        "locationType": "AWS Region",
+        "cacheEngine": "Memcached",
+        "usagetype": "EU-CachedData:Memcached",
+        "operation": "CreateServerlessCache",
+        "regionCode": "eu-west-1",
+        "servicename": "Amazon ElastiCache"
+      }
+    },
+    "NVYXW7V8NF94DQWU": {
+      "sku": "NVYXW7V8NF94DQWU",
+      "productFamily": "Cache Instance",
+      "attributes": {
+        "servicecode": "AmazonElastiCache",
+        "location": "Asia Pacific (Singapore)",
+        "locationType": "AWS Region",
+        "instanceType": "cache.r4.4xlarge",
+        "cacheEngine": "Redis",
+        "usagetype": "APS1-ExtendedSupportYr3-NodeUsage:cache.r4.4xlarge",
+        "operation": "CreateCacheCluster:0002",
+        "regionCode": "ap-southeast-1",
+        "servicename": "Amazon ElastiCache",
+        "year_number": "Yr3"
+      }
+    },
+    "3AMMDMTDQZ8D43AF": {
+      "sku": "3AMMDMTDQZ8D43AF",
+      "productFamily": "Cache Instance",
+      "attributes": {
+        "servicecode": "AmazonElastiCache",
+        "location": "Asia Pacific (Jakarta)",
+        "locationType": "AWS Region",
+        "instanceType": "cache.r6g.4xlarge",
+        "cacheEngine": "Valkey",
+        "usagetype": "APS4-SyncDurability-NodeUsage:cache.r6g.4xlarge",
+        "operation": "CreateCacheCluster:Valkey",
+        "regionCode": "ap-southeast-3",
+        "servicename": "Amazon ElastiCache"
+      }
+    },
+    "R9M9AUZHY8MBH3TC": {
+      "sku": "R9M9AUZHY8MBH3TC",
+      "productFamily": "Cache Instance",
+      "attributes": {
+        "servicecode": "AmazonElastiCache",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "instanceType": "cache.r6gd.2xlarge",
+        "currentGeneration": "Yes",
+        "instanceFamily": "Memory optimized",
+        "vcpu": "8",
+        "memory": "52.82 GiB",
+        "networkPerformance": "Up to 10 Gigabit",
+        "cacheEngine": "Valkey",
+        "usagetype": "NodeUsage:cache.r6gd.2xlarge",
+        "operation": "CreateCacheCluster:Valkey",
+        "normalizationSizeFactor": "12.8",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon ElastiCache",
+        "ssd": "199.07 GiB"
+      }
+    },
+    "WW2TZ2AB7DE92568": {
+      "sku": "WW2TZ2AB7DE92568",
+      "productFamily": "Cache Instance",
+      "attributes": {
+        "servicecode": "AmazonElastiCache",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "instanceType": "cache.m6g.large",
+        "currentGeneration": "Yes",
+        "instanceFamily": "Standard",
+        "vcpu": "2",
+        "memory": "6.38 GiB",
+        "networkPerformance": "Up to 10 Gigabit",
+        "cacheEngine": "Memcached",
+        "usagetype": "NodeUsage:cache.m6g.large",
+        "operation": "CreateCacheCluster:0001",
+        "normalizationSizeFactor": "4",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon ElastiCache"
+      }
+    },
+    "BCWUFWUMAS4WVJ4Q": {
+      "sku": "BCWUFWUMAS4WVJ4Q",
+      "productFamily": "Cache Instance",
+      "attributes": {
+        "servicecode": "AmazonElastiCache",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "instanceType": "cache.m6g.large",
+        "currentGeneration": "Yes",
+        "instanceFamily": "Standard",
+        "vcpu": "2",
+        "memory": "6.38 GiB",
+        "networkPerformance": "Up to 10 Gigabit",
+        "cacheEngine": "Redis",
+        "usagetype": "NodeUsage:cache.m6g.large",
+        "operation": "CreateCacheCluster:0002",
+        "normalizationSizeFactor": "4",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon ElastiCache"
+      }
+    },
+    "8D4S82BF99GDFJBY": {
+      "sku": "8D4S82BF99GDFJBY",
+      "productFamily": "Cache Instance",
+      "attributes": {
+        "servicecode": "AmazonElastiCache",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "instanceType": "cache.m6g.large",
+        "currentGeneration": "Yes",
+        "instanceFamily": "Standard",
+        "vcpu": "2",
+        "memory": "6.38 GiB",
+        "networkPerformance": "Up to 10 Gigabit",
+        "cacheEngine": "Valkey",
+        "usagetype": "NodeUsage:cache.m6g.large",
+        "operation": "CreateCacheCluster:Valkey",
+        "normalizationSizeFactor": "3.2",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon ElastiCache"
+      }
+    }
+  },
+  "terms": {
+    "OnDemand": {
+      "AYXQHPEAR75KB3SD": {
+        "AYXQHPEAR75KB3SD.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "AYXQHPEAR75KB3SD",
+          "effectiveDate": "2026-12-01T00:00:00Z",
+          "priceDimensions": {
+            "AYXQHPEAR75KB3SD.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "AYXQHPEAR75KB3SD.JRTCKXETXF.6YS6EN2CT7",
+              "description": "$0.085 per additional GB-month of backup storage exceeding free allocation running Valkey",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "GB-Mo",
+              "pricePerUnit": {
+                "USD": "0.0850000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "3RCMQJ2SRMSDWXN4": {
+        "3RCMQJ2SRMSDWXN4.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "3RCMQJ2SRMSDWXN4",
+          "effectiveDate": "2026-12-01T00:00:00Z",
+          "priceDimensions": {
+            "3RCMQJ2SRMSDWXN4.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "3RCMQJ2SRMSDWXN4.JRTCKXETXF.6YS6EN2CT7",
+              "description": "$0.0031 per million Valkey ECPUs ",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "ElastiCacheProcessingUnit",
+              "pricePerUnit": {
+                "USD": "0.0000000031"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "F4V68Y2QSDNAWT4P": {
+        "F4V68Y2QSDNAWT4P.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "F4V68Y2QSDNAWT4P",
+          "effectiveDate": "2026-12-01T00:00:00Z",
+          "priceDimensions": {
+            "F4V68Y2QSDNAWT4P.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "F4V68Y2QSDNAWT4P.JRTCKXETXF.6YS6EN2CT7",
+              "description": "$0.02 per GigaBytes for ElastiCache-Out-Bytes:GlobalDatastore:Valkey in Europe (Spain)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "GigaBytes",
+              "pricePerUnit": {
+                "USD": "0.0200000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "563DHBH2Y8X6AKNM": {
+        "563DHBH2Y8X6AKNM.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "563DHBH2Y8X6AKNM",
+          "effectiveDate": "2026-12-01T00:00:00Z",
+          "priceDimensions": {
+            "563DHBH2Y8X6AKNM.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "563DHBH2Y8X6AKNM.JRTCKXETXF.6YS6EN2CT7",
+              "description": "$0.085 per GB-month of snapshot storage for Valkey",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "GB-months",
+              "pricePerUnit": {
+                "USD": "0.0850000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "CSYRXDCZDY5NBDAC": {
+        "CSYRXDCZDY5NBDAC.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "CSYRXDCZDY5NBDAC",
+          "effectiveDate": "2026-12-01T00:00:00Z",
+          "priceDimensions": {
+            "CSYRXDCZDY5NBDAC.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "CSYRXDCZDY5NBDAC.JRTCKXETXF.6YS6EN2CT7",
+              "description": "$0.140 per GB-hour for Memcached data storage",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "GB-Hours",
+              "pricePerUnit": {
+                "USD": "0.1400000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "NVYXW7V8NF94DQWU": {
+        "NVYXW7V8NF94DQWU.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "NVYXW7V8NF94DQWU",
+          "effectiveDate": "2026-12-01T00:00:00Z",
+          "priceDimensions": {
+            "NVYXW7V8NF94DQWU.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "NVYXW7V8NF94DQWU.JRTCKXETXF.6YS6EN2CT7",
+              "description": "$3.494 per Hr for ExtendedSupportYr3-NodeUsage:cache.r4.4xlarge in Asia Pacific (Singapore)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "3.4940000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "3AMMDMTDQZ8D43AF": {
+        "3AMMDMTDQZ8D43AF.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "3AMMDMTDQZ8D43AF",
+          "effectiveDate": "2026-12-01T00:00:00Z",
+          "priceDimensions": {
+            "3AMMDMTDQZ8D43AF.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "3AMMDMTDQZ8D43AF.JRTCKXETXF.6YS6EN2CT7",
+              "description": "$0.2835 per Hr for SyncDurability-NodeUsage:cache.r6g.4xlarge in Asia Pacific (Jakarta)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "0.2835000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "R9M9AUZHY8MBH3TC": {
+        "R9M9AUZHY8MBH3TC.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "R9M9AUZHY8MBH3TC",
+          "effectiveDate": "2026-12-01T00:00:00Z",
+          "priceDimensions": {
+            "R9M9AUZHY8MBH3TC.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "R9M9AUZHY8MBH3TC.JRTCKXETXF.6YS6EN2CT7",
+              "description": "$1.248 per cache.r6gd.2xlarge node-hour running Valkey with data tiering (USE1)",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "1.2480000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "WW2TZ2AB7DE92568": {
+        "WW2TZ2AB7DE92568.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "WW2TZ2AB7DE92568",
+          "effectiveDate": "2026-12-01T00:00:00Z",
+          "priceDimensions": {
+            "WW2TZ2AB7DE92568.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "WW2TZ2AB7DE92568.JRTCKXETXF.6YS6EN2CT7",
+              "description": "$0.149 per Gen Purpose m6g.large node hour running Memcached",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "0.1490000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "BCWUFWUMAS4WVJ4Q": {
+        "BCWUFWUMAS4WVJ4Q.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "BCWUFWUMAS4WVJ4Q",
+          "effectiveDate": "2026-12-01T00:00:00Z",
+          "priceDimensions": {
+            "BCWUFWUMAS4WVJ4Q.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "BCWUFWUMAS4WVJ4Q.JRTCKXETXF.6YS6EN2CT7",
+              "description": "$0.149 per Gen Purpose m6g.large node hour running Redis",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "0.1490000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      },
+      "8D4S82BF99GDFJBY": {
+        "8D4S82BF99GDFJBY.JRTCKXETXF": {
+          "offerTermCode": "JRTCKXETXF",
+          "sku": "8D4S82BF99GDFJBY",
+          "effectiveDate": "2026-12-01T00:00:00Z",
+          "priceDimensions": {
+            "8D4S82BF99GDFJBY.JRTCKXETXF.6YS6EN2CT7": {
+              "rateCode": "8D4S82BF99GDFJBY.JRTCKXETXF.6YS6EN2CT7",
+              "description": "$0.1192 per Gen Purpose m6g.large node hour running Valkey",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "0.1192000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {}
+        }
+      }
+    },
+    "Reserved": {
+      "8D4S82BF99GDFJBY": {
+        "8D4S82BF99GDFJBY.4NA7Y494T4": {
+          "offerTermCode": "4NA7Y494T4",
+          "sku": "8D4S82BF99GDFJBY",
+          "effectiveDate": "2026-12-10T17:55:20Z",
+          "priceDimensions": {
+            "8D4S82BF99GDFJBY.4NA7Y494T4.6YS6EN2CT7": {
+              "rateCode": "8D4S82BF99GDFJBY.4NA7Y494T4.6YS6EN2CT7",
+              "description": "Valkey, cache.m6g.large reserved instance applied",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "0.0816000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {
+            "LeaseContractLength": "1yr",
+            "PurchaseOption": "No Upfront",
+            "OfferingClass": "standard"
+          }
+        },
+        "8D4S82BF99GDFJBY.38NPMPTW36": {
+          "offerTermCode": "38NPMPTW36",
+          "sku": "8D4S82BF99GDFJBY",
+          "effectiveDate": "2026-12-10T17:55:20Z",
+          "priceDimensions": {
+            "8D4S82BF99GDFJBY.38NPMPTW36.6YS6EN2CT7": {
+              "rateCode": "8D4S82BF99GDFJBY.38NPMPTW36.6YS6EN2CT7",
+              "description": "Valkey, cache.m6g.large reserved instance applied",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "0.0288000000"
+              },
+              "appliesTo": []
+            },
+            "8D4S82BF99GDFJBY.38NPMPTW36.2TG2D8R56U": {
+              "rateCode": "8D4S82BF99GDFJBY.38NPMPTW36.2TG2D8R56U",
+              "description": "Upfront Fee",
+              "unit": "Quantity",
+              "pricePerUnit": {
+                "USD": "748"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {
+            "LeaseContractLength": "3yr",
+            "PurchaseOption": "Partial Upfront",
+            "OfferingClass": "standard"
+          }
+        },
+        "8D4S82BF99GDFJBY.NQ3QZPMQV9": {
+          "offerTermCode": "NQ3QZPMQV9",
+          "sku": "8D4S82BF99GDFJBY",
+          "effectiveDate": "2026-12-10T17:55:20Z",
+          "priceDimensions": {
+            "8D4S82BF99GDFJBY.NQ3QZPMQV9.6YS6EN2CT7": {
+              "rateCode": "8D4S82BF99GDFJBY.NQ3QZPMQV9.6YS6EN2CT7",
+              "description": "Valkey, cache.m6g.large reserved instance applied",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "0.0000000000"
+              },
+              "appliesTo": []
+            },
+            "8D4S82BF99GDFJBY.NQ3QZPMQV9.2TG2D8R56U": {
+              "rateCode": "8D4S82BF99GDFJBY.NQ3QZPMQV9.2TG2D8R56U",
+              "description": "Upfront Fee",
+              "unit": "Quantity",
+              "pricePerUnit": {
+                "USD": "1406.4"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {
+            "LeaseContractLength": "3yr",
+            "PurchaseOption": "All Upfront",
+            "OfferingClass": "standard"
+          }
+        },
+        "8D4S82BF99GDFJBY.6QCMYABX3D": {
+          "offerTermCode": "6QCMYABX3D",
+          "sku": "8D4S82BF99GDFJBY",
+          "effectiveDate": "2026-12-10T17:55:20Z",
+          "priceDimensions": {
+            "8D4S82BF99GDFJBY.6QCMYABX3D.6YS6EN2CT7": {
+              "rateCode": "8D4S82BF99GDFJBY.6QCMYABX3D.6YS6EN2CT7",
+              "description": "Valkey, cache.m6g.large reserved instance applied",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "0.0000000000"
+              },
+              "appliesTo": []
+            },
+            "8D4S82BF99GDFJBY.6QCMYABX3D.2TG2D8R56U": {
+              "rateCode": "8D4S82BF99GDFJBY.6QCMYABX3D.2TG2D8R56U",
+              "description": "Upfront Fee",
+              "unit": "Quantity",
+              "pricePerUnit": {
+                "USD": "661.6"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {
+            "LeaseContractLength": "1yr",
+            "PurchaseOption": "All Upfront",
+            "OfferingClass": "standard"
+          }
+        },
+        "8D4S82BF99GDFJBY.HU7G6KETJZ": {
+          "offerTermCode": "HU7G6KETJZ",
+          "sku": "8D4S82BF99GDFJBY",
+          "effectiveDate": "2026-12-10T17:55:20Z",
+          "priceDimensions": {
+            "8D4S82BF99GDFJBY.HU7G6KETJZ.6YS6EN2CT7": {
+              "rateCode": "8D4S82BF99GDFJBY.HU7G6KETJZ.6YS6EN2CT7",
+              "description": "Valkey, cache.m6g.large reserved instance applied",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "0.0392000000"
+              },
+              "appliesTo": []
+            },
+            "8D4S82BF99GDFJBY.HU7G6KETJZ.2TG2D8R56U": {
+              "rateCode": "8D4S82BF99GDFJBY.HU7G6KETJZ.2TG2D8R56U",
+              "description": "Upfront Fee",
+              "unit": "Quantity",
+              "pricePerUnit": {
+                "USD": "337.6"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {
+            "LeaseContractLength": "1yr",
+            "PurchaseOption": "Partial Upfront",
+            "OfferingClass": "standard"
+          }
+        },
+        "8D4S82BF99GDFJBY.BPH4J8HBKS": {
+          "offerTermCode": "BPH4J8HBKS",
+          "sku": "8D4S82BF99GDFJBY",
+          "effectiveDate": "2026-12-10T17:55:20Z",
+          "priceDimensions": {
+            "8D4S82BF99GDFJBY.BPH4J8HBKS.6YS6EN2CT7": {
+              "rateCode": "8D4S82BF99GDFJBY.BPH4J8HBKS.6YS6EN2CT7",
+              "description": "Valkey, cache.m6g.large reserved instance applied",
+              "beginRange": "0",
+              "endRange": "Inf",
+              "unit": "Hrs",
+              "pricePerUnit": {
+                "USD": "0.0616000000"
+              },
+              "appliesTo": []
+            }
+          },
+          "termAttributes": {
+            "LeaseContractLength": "3yr",
+            "PurchaseOption": "No Upfront",
+            "OfferingClass": "standard"
+          }
+        }
+      }
+    }
+  },
+  "attributesList": {}
+}
