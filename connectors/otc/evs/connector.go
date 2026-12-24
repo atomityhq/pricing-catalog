@@ -133,13 +133,7 @@ func (c Connector) Fetch(ctx context.Context) ([]catalog.PricingRecord, error) {
 	}
 
 	sort.Slice(records, func(i, j int) bool {
-		a, b := records[i], records[j]
-		ak := a.Region + "|" + a.SKU + "|" + a.BillingUnit + "|" + a.PricingDimension
-		bk := b.Region + "|" + b.SKU + "|" + b.BillingUnit + "|" + b.PricingDimension
-		if ak != bk {
-			return ak < bk
-		}
-		return a.Price.Amount < b.Price.Amount
+		return catalog.RecordKey(records[i]) < catalog.RecordKey(records[j])
 	})
 	if err := catalog.ValidateRecords(records); err != nil {
 		return nil, fmt.Errorf("validate normalized EVS prices: %w", err)
