@@ -98,6 +98,9 @@ func (c Connector) Fetch(ctx context.Context) ([]catalog.PricingRecord, error) {
 		dimensions := cloneMap(price.Dimensions)
 		attributes := cloneMap(price.Attributes)
 		if raw.SourceRevision != "" {
+			if attributes == nil {
+				attributes = make(map[string]string, 1)
+			}
 			attributes["source_revision"] = raw.SourceRevision
 		}
 
