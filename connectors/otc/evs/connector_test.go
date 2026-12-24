@@ -41,6 +41,9 @@ func TestConnectorContract(t *testing.T) {
 		if record.Source.Type != "provider_price_list" || !strings.Contains(record.Source.URL, "t-cloud-public.com") {
 			t.Errorf("source provenance was not retained: %#v", record.Source)
 		}
+		if record.Attributes["source_revision"] != "2026-10-09" {
+			t.Errorf("source revision was not retained: %#v", record.Attributes)
+		}
 	}
 	if !seenRegions["eu-de"] || !seenRegions["eu-nl"] {
 		t.Fatalf("expected both EU regions, got %#v", seenRegions)
@@ -114,5 +117,51 @@ func TestFetchRejectsNilReader(t *testing.T) {
 	_, err := New(nil).Fetch(context.Background())
 	if err == nil {
 		t.Fatal("expected nil reader error")
+	}
+}
+
+func TestPublishedRegionalPrices(t *testing.T) {
+	records, err := New(bytes.NewReader(fixture(t))).Fetch(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]string{
+		"eu-de|evs-common-io":       "0.050600",
+		"eu-de|evs-high-io":         "0.066000",
+		"eu-nl|evs-high-io":         "0.059400",
+		"eu-de|evs-gp-ssd":          "0.104000",
+		"eu-nl|evs-gp-ssd":          "0.093600",
+		"eu-de|evs-gp-ssd-v2-space": "0.082000",
+		"eu-nl|evs-gp-ssd-v2-space": "0.073800",
+		"eu-de|evs-gp-ssd-v2-iops":  "0.005000",
+		"eu-nl|evs-gp-ssd-v2-iops":  "0.004500",
+		"eu-de|evs-gp-ssd-v2-mbps":  "0.040000",
+		"eu-nl|evs-gp-ssd-v2-mbps":  "0.036000",
+		"eu-de|evs-ultra-high-io":   "0.110000",
+		"eu-nl|evs-ultra-high-io":   "0.099000",
+		"eu-de|evs-extreme-ssd":     "0.308000",
+		"eu-nl|evs-extreme-ssd":     "0.277200",
+	}
+	for _, record := range records {
+		key := record.Region + "|" + record.SKU
+		if got, ok := want[key]; !ok || got != record.Price.Amount {
+			t.Errorf("unexpected or duplicate price %s=%s", key, record.Price.Amount)
+		}
+		delete(want, key)
+	}
+	if len(want) != 0 {
+		t.Errorf("missing expected regional prices: %#v", want)
+	}
+}
+
+func TestUnavailableRegionPriceIsOmittedNotZero(t *testing.T) {
+	records, err := New(bytes.NewReader(fixture(t))).Fetch(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, record := range records {
+		if record.Region == "eu-nl" && record.SKU == "evs-common-io" {
+			t.Fatal("EU-NL Common I/O is n.a. in the source and must not become a price record")
+		}
 	}
 }
