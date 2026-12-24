@@ -38,9 +38,10 @@ GP SSD v2 has three independent meters: allocated space, provisioned IOPS,
 and provisioned throughput. The source lists 3,000 IOPS and 125 MB/s as
 included allowances. Incremental IOPS and throughput are represented as
 separate records with their billing units, pricing dimensions, and allowance
-thresholds. The provider price table labels those meters "Piece"; the
-connector makes the monthly provisioned-unit basis explicit in
-`iops-month` and `mbps-month`.
+thresholds. The provider price table labels those meters "Piece"; its notes
+specify the monthly provisioned-unit basis and identify throughput in MiB/s.
+The connector represents these as `iops-month` and `mibps-month`, with the
+first chargeable quantities beginning above the included allowances.
 
 ## Regions and purchase models
 
@@ -72,7 +73,7 @@ own pricing rows. Those rows are not folded into EVS disk prices. A future
 backup connector should model them independently to avoid conflating
 volume capacity with backup capacity.
 
-## Limitations
+## Tests\n\nRun the connector contract and normalization tests with:\n\n```bash\ngo test ./connectors/otc/evs/...\n```\n\n## Limitations
 
 - The checked-in fixture is a deterministic transcription of the provider
   PDF, not a live PDF scraper. CI remains independent of provider uptime and
