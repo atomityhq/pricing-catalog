@@ -84,22 +84,22 @@ func (c Connector) Fetch(ctx context.Context) ([]catalog.PricingRecord, error) {
 		}
 
 		record := catalog.PricingRecord{
-			Provider:          raw.Provider,
-			Product:           price.Product,
-			SKU:               price.SKU,
-			ProviderProductID: price.ProviderProduct,
-			ProviderSKUID:     price.ProviderSKU,
-			Region:            strings.ToLower(price.Region),
-			PurchaseModel:     price.PurchaseModel,
-			BillingUnit:       price.BillingUnit,
-			PricingDimension:  price.PricingDimension,
+			Provider:          strings.TrimSpace(raw.Provider),
+			Product:           strings.TrimSpace(price.Product),
+			SKU:               strings.TrimSpace(price.SKU),
+			ProviderProductID: strings.TrimSpace(price.ProviderProduct),
+			ProviderSKUID:     strings.TrimSpace(price.ProviderSKU),
+			Region:            strings.ToLower(strings.TrimSpace(price.Region)),
+			PurchaseModel:     strings.TrimSpace(price.PurchaseModel),
+			BillingUnit:       strings.TrimSpace(price.BillingUnit),
+			PricingDimension:  strings.TrimSpace(price.PricingDimension),
 			Dimensions:        price.Dimensions,
 			Price: catalog.Money{
-				Amount:   price.Amount,
-				Currency: strings.ToUpper(price.Currency),
+				Amount:   strings.TrimSpace(price.Amount),
+				Currency: strings.ToUpper(strings.TrimSpace(price.Currency)),
 			},
 			Tier:       price.Tier,
-			Source:     catalog.Source{Type: raw.SourceType, URL: raw.SourceURL},
+			Source:     catalog.Source{Type: strings.TrimSpace(raw.SourceType), URL: strings.TrimSpace(raw.SourceURL)},
 			Attributes: attributes,
 		}
 		records = append(records, record)
