@@ -48,14 +48,15 @@ type configuration struct {
 }
 
 type pricing struct {
-	Phase        int             `json:"phase"`
-	Commitment   int             `json:"commitment"`
-	Mode         string          `json:"mode"`
-	Strategy     string          `json:"strategy"`
-	Price        int64           `json:"price"`
-	Interval     int             `json:"interval"`
-	IntervalUnit string          `json:"intervalUnit"`
-	Quantity     pricingQuantity `json:"quantity"`
+	Phase        int               `json:"phase"`
+	Commitment   int               `json:"commitment"`
+	Mode         string            `json:"mode"`
+	Strategy     string            `json:"strategy"`
+	Price        int64             `json:"price"`
+	Interval     int               `json:"interval"`
+	IntervalUnit string            `json:"intervalUnit"`
+	Quantity     pricingQuantity   `json:"quantity"`
+	Promotions   []json.RawMessage `json:"promotions"`
 }
 
 // pricingQuantity uses pointers because the final tier of a tiered addon has a

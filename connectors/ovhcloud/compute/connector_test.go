@@ -22,8 +22,8 @@ func TestConnectorContract(t *testing.T) {
 		return New(WithReader(bytes.NewReader(data)))
 	})
 
-	if len(records) != 22 {
-		t.Fatalf("len(records) = %d, want 22", len(records))
+	if len(records) != 105 {
+		t.Fatalf("len(records) = %d, want 105", len(records))
 	}
 }
 
@@ -50,8 +50,8 @@ func TestFetchFromHTTP(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Fetch: %v", err)
 	}
-	if len(records) != 22 {
-		t.Fatalf("len(records) = %d, want 22", len(records))
+	if len(records) != 105 {
+		t.Fatalf("len(records) = %d, want 105", len(records))
 	}
 	if records[0].Source.URL != server.URL {
 		t.Fatalf("source url = %q, want %q", records[0].Source.URL, server.URL)

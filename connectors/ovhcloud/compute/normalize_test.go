@@ -66,7 +66,7 @@ func TestNormalizeInstanceRecord(t *testing.T) {
 	  "sku": "c2-7.consumption",
 	  "provider_product_id": "publiccloud-instance",
 	  "provider_sku_id": "c2-7.consumption",
-	  "region": "global",
+	  "region": "BHS1",
 	  "purchase_model": "on_demand",
 	  "billing_unit": "hour",
 	  "pricing_dimension": "instance",
@@ -228,6 +228,44 @@ func TestNormalizeLocalStorageRecord(t *testing.T) {
 	assertRecordJSON(t, findRecord(t, normalizeFixture(t), "instance.local-storage-gen3-gb.hour.consumption"), expected)
 }
 
+func TestNormalizeFreeLocalStorageRecord(t *testing.T) {
+	const expected = `{
+	  "provider": "ovhcloud",
+	  "product": "OVHcloud Public Cloud Instances",
+	  "sku": "instance.local-storage-free-gb.hour.consumption",
+	  "provider_product_id": "publiccloud-local-storage-free-gb",
+	  "provider_sku_id": "instance.local-storage-free-gb.hour.consumption",
+	  "region": "global",
+	  "purchase_model": "on_demand",
+	  "billing_unit": "GiB-hour",
+	  "pricing_dimension": "local_storage",
+	  "dimensions": {
+	    "billing_mode": "hourly",
+	    "storage_type": "local_storage",
+	    "storage_generation": "free"
+	  },
+	  "price": {"amount": "0", "currency": "EUR"},
+	  "source": {
+	    "type": "ovh-public-catalog-api",
+	    "url": "https://eu.api.ovh.com/1.0/order/catalog/public/cloud?ovhSubsidiary=FR"
+	  },
+	  "attributes": {
+	    "market": "FR",
+	    "price_is_net_of_vat": "true",
+	    "invoice_name": "local-storage-free-gb",
+	    "pricing_type": "consumption",
+	    "pricing_strategy": "tiered",
+	    "pricing_mode": "default",
+	    "interval_unit_raw": "hour",
+	    "billing_strategy": "ping",
+	    "prorata_unit": "second",
+	    "ping_end_policy": "prorata"
+	  }
+	}`
+
+	assertRecordJSON(t, findRecord(t, normalizeFixture(t), "instance.local-storage-free-gb.hour.consumption"), expected)
+}
+
 func TestPriceAmount(t *testing.T) {
 	tests := []struct {
 		name string
@@ -267,8 +305,8 @@ func TestPriceAmount(t *testing.T) {
 func TestRecordCountsAndDimensions(t *testing.T) {
 	records := normalizeFixture(t)
 
-	if len(records) != 22 {
-		t.Fatalf("len(records) = %d, want 22", len(records))
+	if len(records) != 105 {
+		t.Fatalf("len(records) = %d, want 105", len(records))
 	}
 
 	dimensions := map[string]int{}
@@ -288,34 +326,34 @@ func TestRecordCountsAndDimensions(t *testing.T) {
 	}
 
 	wantDimensions := map[string]int{
-		dimensionInstance:     20,
+		dimensionInstance:     102,
 		dimensionLicense:      1,
-		dimensionLocalStorage: 1,
+		dimensionLocalStorage: 2,
 	}
 	if !reflect.DeepEqual(dimensions, wantDimensions) {
 		t.Fatalf("dimensions = %v, want %v", dimensions, wantDimensions)
 	}
-	if len(skus) != 22 {
-		t.Fatalf("distinct SKUs = %d, want 22", len(skus))
+	if len(skus) != 23 {
+		t.Fatalf("distinct SKUs = %d, want 23", len(skus))
 	}
 
-	wantBillingModes := map[string]int{billingModeHourly: 16, billingModeMonthly: 6}
+	wantBillingModes := map[string]int{billingModeHourly: 51, billingModeMonthly: 54}
 	if !reflect.DeepEqual(billingModes, wantBillingModes) {
 		t.Fatalf("billing modes = %v, want %v", billingModes, wantBillingModes)
 	}
 
-	wantDeployments := map[string]int{deployment1AZ: 16, deployment3AZ: 1, deploymentLocalZone: 3}
+	wantDeployments := map[string]int{deployment1AZ: 98, deployment3AZ: 1, deploymentLocalZone: 3}
 	if !reflect.DeepEqual(deploymentModes, wantDeployments) {
 		t.Fatalf("deployment modes = %v, want %v", deploymentModes, wantDeployments)
 	}
 
 	wantFamilies := map[string]int{
 		"general_purpose":   5,
-		"compute":           4,
-		"gpu":               3,
+		"compute":           60,
+		"gpu":               17,
 		"memory":            1,
 		"discovery":         1,
-		"storage_optimized": 2,
+		"storage_optimized": 14,
 		"metal":             1,
 		"":                  3,
 	}
@@ -386,6 +424,102 @@ func TestAvailableRegionsAndOptionalAddons(t *testing.T) {
 	}
 }
 
+func TestRegionsAreUnrolled(t *testing.T) {
+	records := normalizeFixture(t)
+	allRegions := "BHS1,BHS3,BHS5,DE1,GRA1,GRA3,GRA5,GRA7,SBG1,SBG3,SBG5,SGP1,SYD1,UK1,WAW1"
+	tests := []struct {
+		sku             string
+		wantRegions     []string
+		wantAvailable   string
+		wantRecordCount int
+	}{
+		{
+			sku:             "c2-7.consumption",
+			wantRegions:     []string{"BHS1", "BHS3", "BHS5", "DE1", "GRA1", "GRA3", "GRA5", "GRA7", "SBG1", "SBG3", "SBG5", "SGP1", "SYD1", "UK1", "WAW1"},
+			wantAvailable:   allRegions,
+			wantRecordCount: 15,
+		},
+		{
+			sku:             "c2-7.monthly.postpaid",
+			wantRegions:     []string{"BHS1", "BHS3", "BHS5", "DE1", "GRA1", "GRA3", "GRA5", "GRA7", "SBG1", "SBG3", "SBG5", "SGP1", "SYD1", "UK1", "WAW1"},
+			wantAvailable:   allRegions,
+			wantRecordCount: 15,
+		},
+		{
+			sku:             "i1-45.consumption",
+			wantRegions:     []string{"BHS5", "DE1", "GRA5", "GRA7", "SBG5", "UK1", "WAW1"},
+			wantAvailable:   "BHS5,DE1,GRA5,GRA7,SBG5,UK1,WAW1",
+			wantRecordCount: 7,
+		},
+		{
+			sku:             "r3-16.consumption",
+			wantRegions:     []string{"global"},
+			wantAvailable:   "",
+			wantRecordCount: 1,
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.sku, func(t *testing.T) {
+			var gotRegions []string
+			for _, record := range records {
+				if record.SKU != test.sku {
+					continue
+				}
+				gotRegions = append(gotRegions, record.Region)
+				if got := record.Attributes["available_regions"]; got != test.wantAvailable {
+					t.Fatalf("%s region %s available_regions = %q, want %q", test.sku, record.Region, got, test.wantAvailable)
+				}
+			}
+			if len(gotRegions) != test.wantRecordCount {
+				t.Fatalf("%s produced %d records, want %d", test.sku, len(gotRegions), test.wantRecordCount)
+			}
+			if !reflect.DeepEqual(gotRegions, test.wantRegions) {
+				t.Fatalf("%s regions = %v, want %v", test.sku, gotRegions, test.wantRegions)
+			}
+		})
+	}
+}
+
+func TestInstanceFamilyFallsBackToTechnicalGPU(t *testing.T) {
+	payload := `{
+	  "locale": {"currencyCode": "EUR", "subsidiary": "FR"},
+	  "addons": [{
+	    "planCode": "b300-1920.consumption",
+	    "invoiceName": "b300-1920",
+	    "product": "publiccloud-instance",
+	    "pricingType": "consumption",
+	    "pricings": [{"phase": 0, "price": 8560000000, "intervalUnit": "hour", "quantity": {"min": 1, "max": null}}],
+	    "blobs": {
+	      "technical": {
+	        "name": "b300-1920",
+	        "gpu": {"model": "B300", "number": 1, "memory": {"size": 288, "interface": "HBM3e"}},
+	        "os": {"family": "linux"}
+	      },
+	      "tags": ["active"]
+	    }
+	  }]
+	}`
+
+	records, err := normalize([]byte(payload), defaultSourceURL)
+	if err != nil {
+		t.Fatalf("normalize GPU flavor: %v", err)
+	}
+	if len(records) != 1 {
+		t.Fatalf("len(records) = %d, want 1", len(records))
+	}
+	record := records[0]
+	if got := record.Dimensions["instance_family"]; got != "gpu" {
+		t.Fatalf("instance_family = %q, want gpu", got)
+	}
+	if got := record.Dimensions["flavor_series"]; got != "b300" {
+		t.Fatalf("flavor_series = %q, want b300", got)
+	}
+	if got := record.Attributes["technical_gpu_model"]; got != "B300" {
+		t.Fatalf("technical_gpu_model = %q, want B300", got)
+	}
+}
+
 func TestGPUTechnicalAttributes(t *testing.T) {
 	record := findRecord(t, normalizeFixture(t), "a100-180.consumption")
 
@@ -410,11 +544,11 @@ func TestGPUTechnicalAttributes(t *testing.T) {
 
 func TestExcludedAddonsAreAbsent(t *testing.T) {
 	excluded := []string{
-		// Zero-priced placeholders/free aliases, not published billable rates.
+		// Zero-priced placeholders/unreferenced aliases, not published billable
+		// rates. The referenced free local-storage tier is emitted explicitly.
 		"b4-8.consumption",
 		"b4-8.consumption.3AZ",
 		"Mi-XXL-256.consumption",
-		"instance.local-storage-free-gb.hour.consumption",
 		"instance.local-storage-gen4-gb.hour.consumption",
 		// Other Public Cloud products, not compute instance pricing.
 		"b2-7.option.dc-adp.consumption",
@@ -539,6 +673,22 @@ func TestNormalizeErrors(t *testing.T) {
 			want:    errNegativePrice,
 		},
 		{
+			name: "committed pricing",
+			payload: `{` + market + `,"addons":[{
+			  "planCode":"c2-7.consumption","invoiceName":"test","product":"publiccloud-instance",
+			  "pricings":[{"phase":0,"price":10000000,"intervalUnit":"hour","commitment":12,"quantity":{"min":1,"max":null}}]
+			}]}`,
+			want: errCommittedPrice,
+		},
+		{
+			name: "promotional pricing",
+			payload: `{` + market + `,"addons":[{
+			  "planCode":"c2-7.consumption","invoiceName":"test","product":"publiccloud-instance",
+			  "pricings":[{"phase":0,"price":10000000,"intervalUnit":"hour","promotions":[{"description":"launch discount"}],"quantity":{"min":1,"max":null}}]
+			}]}`,
+			want: errPromotion,
+		},
+		{
 			name:    "unknown interval unit",
 			payload: instance("c2-7.consumption", "minute", 10_000_000, `{"min":1,"max":null}`),
 			want:    errUnknownUnit,
@@ -579,6 +729,28 @@ func TestNormalizeErrors(t *testing.T) {
 			  "pricings":[
 			    {"phase":0,"price":10000000,"intervalUnit":"hour","quantity":{"min":1,"max":10}},
 			    {"phase":0,"price":9000000,"intervalUnit":"hour","quantity":{"min":12,"max":null}}
+			  ]
+			}]}`,
+			want: errInvalidTier,
+		},
+		{
+			name: "negative tier minimum",
+			payload: `{` + market + `,"addons":[{
+			  "planCode":"c2-7.consumption","invoiceName":"test","product":"publiccloud-instance",
+			  "pricings":[
+			    {"phase":0,"price":10000000,"intervalUnit":"hour","quantity":{"min":-1,"max":10}},
+			    {"phase":0,"price":9000000,"intervalUnit":"hour","quantity":{"min":11,"max":null}}
+			  ]
+			}]}`,
+			want: errInvalidTier,
+		},
+		{
+			name: "tier maximum below minimum",
+			payload: `{` + market + `,"addons":[{
+			  "planCode":"c2-7.consumption","invoiceName":"test","product":"publiccloud-instance",
+			  "pricings":[
+			    {"phase":0,"price":10000000,"intervalUnit":"hour","quantity":{"min":5,"max":4}},
+			    {"phase":0,"price":9000000,"intervalUnit":"hour","quantity":{"min":5,"max":null}}
 			  ]
 			}]}`,
 			want: errInvalidTier,

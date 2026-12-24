@@ -63,6 +63,8 @@ var (
 	errInvalidPlanCode  = errors.New("unsupported plan code")
 	errMissingField     = errors.New("missing required field")
 	errBillingMismatch  = errors.New("plan code billing mode does not match price interval")
+	errCommittedPrice   = errors.New("committed pricing is outside the on-demand connector scope")
+	errPromotion        = errors.New("promotional pricing is not supported")
 )
 
 // suffixInfo describes the billing and deployment mode encoded in an OVHcloud
@@ -90,6 +92,7 @@ func normalize(data []byte, sourceURL string) ([]catalog.PricingRecord, error) {
 
 	records := make([]catalog.PricingRecord, 0, 32)
 	inScope := 0
+	referenced := referencedAddons(payload.Addons)
 
 	for _, item := range payload.Addons {
 		kind, ok := classifyAddon(item)
@@ -102,10 +105,13 @@ func normalize(data []byte, sourceURL string) ([]catalog.PricingRecord, error) {
 			return nil, err
 		}
 		inScope++
-		if !positive {
+		_, referencedLocalStorage := referenced[item.PlanCode]
+		if !positive && !(kind == kindLocalStorage && referencedLocalStorage) {
 			// OVHcloud includes zero-priced placeholder SKUs (for example
-			// not-yet-priced B4/C4/R4 flavors and free local-storage aliases).
-			// They are not published billable rates, so they are not emitted.
+			// not-yet-priced B4/C4/R4 flavors and unreferenced local-storage
+			// generations). They are not published billable rates, so they
+			// are not emitted. A zero-priced local-storage addon referenced by
+			// a positive instance is an explicit free tier and is retained.
 			continue
 		}
 
@@ -166,6 +172,12 @@ func inspectPrices(planCode string, rows []pricing) (bool, error) {
 		if row.Price < 0 {
 			return false, fmt.Errorf("%s: %w: %d", planCode, errNegativePrice, row.Price)
 		}
+		if row.Commitment != 0 {
+			return false, fmt.Errorf("%s: %w: commitment=%d", planCode, errCommittedPrice, row.Commitment)
+		}
+		if len(row.Promotions) > 0 {
+			return false, fmt.Errorf("%s: %w", planCode, errPromotion)
+		}
 		if row.Price > 0 {
 			positive = true
 		}
@@ -194,6 +206,11 @@ func recordsForAddon(item addon, kind, sourceURL string) ([]catalog.PricingRecor
 	}
 
 	records := make([]catalog.PricingRecord, 0, len(item.Pricings))
+	regions := regionsFor(item)
+	recordRegions := regions
+	if len(recordRegions) == 0 {
+		recordRegions = []string{regionGlobal}
+	}
 	for _, row := range item.Pricings {
 		unit, err := billingUnit(info, row.IntervalUnit)
 		if err != nil {
@@ -221,25 +238,27 @@ func recordsForAddon(item addon, kind, sourceURL string) ([]catalog.PricingRecor
 			return nil, err
 		}
 
-		records = append(records, catalog.PricingRecord{
-			Provider:          providerName,
-			Product:           productName,
-			SKU:               item.PlanCode,
-			ProviderProductID: item.Product,
-			ProviderSKUID:     item.PlanCode,
-			Region:            regionGlobal,
-			PurchaseModel:     purchaseModelOnDemand,
-			BillingUnit:       unit,
-			PricingDimension:  info.dimension,
-			Dimensions:        dimensionsFor(item, info, billingMode),
-			Price: catalog.Money{
-				Amount:   amount,
-				Currency: marketCurrency,
-			},
-			Tier:       tier,
-			Source:     catalog.Source{Type: sourceType, URL: sourceURL},
-			Attributes: attributesFor(item, info, row),
-		})
+		for _, region := range recordRegions {
+			records = append(records, catalog.PricingRecord{
+				Provider:          providerName,
+				Product:           productName,
+				SKU:               item.PlanCode,
+				ProviderProductID: item.Product,
+				ProviderSKUID:     item.PlanCode,
+				Region:            region,
+				PurchaseModel:     purchaseModelOnDemand,
+				BillingUnit:       unit,
+				PricingDimension:  info.dimension,
+				Dimensions:        dimensionsFor(item, info, billingMode),
+				Price: catalog.Money{
+					Amount:   amount,
+					Currency: marketCurrency,
+				},
+				Tier:       tier,
+				Source:     catalog.Source{Type: sourceType, URL: sourceURL},
+				Attributes: attributesFor(item, info, row),
+			})
+		}
 	}
 	return records, nil
 }
@@ -255,6 +274,33 @@ type addonInfo struct {
 	family          string
 	operatingSystem string
 	tags            []string
+}
+
+// referencedAddons collects the addon SKUs declared by positive-priced
+// in-scope addons' addonFamilies. It lets the normalizer distinguish an
+// explicit zero-priced tier (the free local-storage addon attached to many
+// billable flavors) from unreferenced placeholder rows.
+func referencedAddons(items []addon) map[string]struct{} {
+	referenced := make(map[string]struct{})
+	for _, item := range items {
+		if _, ok := classifyAddon(item); !ok {
+			continue
+		}
+		positive := false
+		for _, row := range item.Pricings {
+			if row.Price > 0 {
+				positive = true
+				break
+			}
+		}
+		if !positive {
+			continue
+		}
+		for _, sku := range optionalAddonSKUs(item) {
+			referenced[sku] = struct{}{}
+		}
+	}
+	return referenced
 }
 
 func resolveAddon(item addon, kind string) (addonInfo, error) {
@@ -361,6 +407,9 @@ func instanceFamily(item addon, series string) string {
 		if strings.EqualFold(strings.TrimSpace(item.Blobs.Commercial.Brick), "gpu") {
 			return "gpu"
 		}
+	}
+	if item.Blobs != nil && item.Blobs.Technical != nil && item.Blobs.Technical.GPU != nil {
+		return "gpu"
 	}
 
 	switch strings.ToLower(series) {
@@ -500,6 +549,12 @@ func validateTiers(rows []pricing) error {
 		if row.Quantity.Min == nil {
 			return fmt.Errorf("%w: row %d has no minimum quantity", errInvalidTier, i)
 		}
+		if *row.Quantity.Min < 0 {
+			return fmt.Errorf("%w: row %d has negative minimum quantity", errInvalidTier, i)
+		}
+		if row.Quantity.Max != nil && *row.Quantity.Max < *row.Quantity.Min {
+			return fmt.Errorf("%w: row %d maximum quantity is below minimum", errInvalidTier, i)
+		}
 	}
 
 	for i := 1; i < len(rows); i++ {
@@ -619,7 +674,11 @@ func optionalAddonSKUs(item addon) []string {
 	return codes
 }
 
+// regionsFor returns the catalog's unique applicable region codes, sorted for
+// deterministic record ordering. Rows without a region configuration return
+// nil and are emitted with the fallback canonical Region "global".
 func regionsFor(item addon) []string {
+	seen := make(map[string]struct{})
 	var regions []string
 	for _, config := range item.Configurations {
 		if config.Name != "region" {
@@ -627,9 +686,14 @@ func regionsFor(item addon) []string {
 		}
 		for _, region := range config.Values {
 			trimmed := strings.TrimSpace(region)
-			if trimmed != "" {
-				regions = append(regions, trimmed)
+			if trimmed == "" {
+				continue
 			}
+			if _, ok := seen[trimmed]; ok {
+				continue
+			}
+			seen[trimmed] = struct{}{}
+			regions = append(regions, trimmed)
 		}
 	}
 	sort.Strings(regions)

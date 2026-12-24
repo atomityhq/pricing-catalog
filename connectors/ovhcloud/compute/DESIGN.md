@@ -106,10 +106,12 @@ example `b3-16` is `0.1023` in 1-AZ/3-AZ/`LZ.EU`/`LZ.EUROZONE` and `0.186` in
   (`win-*`) remain separate `instance` records with
   `operating_system=windows`, so a consumer can compare bundled and BYOL/base
   Linux pricing plus the separate licence charge.
-- **Local storage**: positive-priced `publiccloud-local-storage-*` addons are
-  emitted with `BillingUnit: GiB-hour` and the generation dimension. The gen3
-  positive addon is a real charge; `gen4` and `free` aliases are zero-priced
-  and are not emitted (see Exclusions).
+- **Local storage**: `publiccloud-local-storage-*` addons are emitted with
+  `BillingUnit: GiB-hour` and the generation dimension. The gen3 addon is a
+  real per-GiB charge. `instance.local-storage-free-gb.hour.consumption` is an
+  explicit zero-priced addon referenced by positive-priced instance flavors, so
+  it is retained as a free tier with `Price.amount: "0"`. The zero-priced gen4
+  addon is unreferenced and is not emitted (see Exclusions).
 
 ### Tiers
 
@@ -124,11 +126,15 @@ test for forward compatibility.
 
 Catalog prices are market-level, not per-region currency amounts. Region
 availability is published in `configurations[name=region].values`; the
-connector sets `Region: "global"` and preserves the sorted codes in the
-`available_regions` attribute. Deployment mode and Local Zone scope are
-first-class `Dimensions`, so 1-AZ, 3-AZ and Local Zone prices never collide.
-Some SKUs (notably new-generation flavors and GPU rows) publish no region
-configuration; those records omit `available_regions` rather than guessing.
+connector unrolls each unique sorted region code into its own canonical record
+with that `Region`, because availability is a commercially meaningful
+dimension and the canonical key includes `Region`. The complete sorted list is
+also preserved in the `available_regions` attribute. Some SKUs (notably
+new-generation flavors, 3-AZ/Local Zone variants and GPU rows) publish no
+region configuration; those records use the explicit `Region: "global"`
+fallback and omit `available_regions` rather than guessing. Deployment mode and
+Local Zone scope remain first-class `Dimensions`, so 1-AZ, 3-AZ and Local Zone
+prices never collide.
 
 The connector is intentionally pinned to FR/EUR: the URL requests
 `ovhSubsidiary=FR`, and a payload with another subsidiary or currency is
@@ -144,8 +150,8 @@ represented.
 | `Product` | constant | `OVHcloud Public Cloud Instances` for all three in-scope products; `ProviderProductID`/`PricingDimension` preserve the product distinction |
 | `SKU` / `ProviderSKUID` | `addon.planCode` | Stable provider ordering key, e.g. `b3-16.consumption.LZ.AF` |
 | `ProviderProductID` | `addon.product` | e.g. `publiccloud-instance`, `publiccloud-windows-vcore-license`, `publiccloud-local-storage-gen3-gb` |
-| `Region` | derived | `global`; availability in `available_regions` |
-| `PurchaseModel` | derived | `on_demand` for every row (`pricingType: consumption`, `commitment: 0`, no promotions) |
+| `Region` | `configurations[name=region].values` | One record per unique sorted region code; `global` fallback when the addon declares no region configuration |
+| `PurchaseModel` | derived | `on_demand` for every row (`pricingType: consumption`, `commitment: 0`, no promotions); non-zero commitment or non-empty promotions are rejected |
 | `BillingUnit` | `pricings[].intervalUnit` + product | `hour`/`month` for instances, `vCore-hour` for licence, `GiB-hour` for local storage |
 | `PricingDimension` | derived | `instance`, `license`, `local_storage` |
 | `Price` | `pricings[].price` | Exact decimal `price / 100000000`; currency `EUR`; never a float |
@@ -170,11 +176,14 @@ represented.
 
 `instance_family` comes from the catalog's `commercial.brickSubtype`
 (`general-purpose` → `general_purpose`, `cpu` → `compute`, `ram` → `memory`,
-`iops` → `storage_optimized`, `discovery` → `discovery`, `metal` → `metal`) or
-`commercial.brick == gpu`. Known series prefixes (`b*`, `c*`, `r*`, `i1`,
-`d2`, `bm`) are used only as a fallback. Legacy rows with no commercial blob
-(such as `eg-*` and `ks-*`) keep `flavor`/`flavor_series` and their `legacy`
-tag but omit `instance_family` rather than guess.
+`iops` → `storage_optimized`, `discovery` → `discovery`, `metal` → `metal`),
+`commercial.brick == gpu`, or a present `technical.gpu` specification (which
+covers GPU flavors such as `b300` and legacy `g1`/`g2`/`g3`/`h200` rows whose
+commercial blob omits the brick fields). Known series prefixes (`b2`/`b3`/`b4`,
+`c2`/`c3`/`c4`, `r2`/`r3`/`r4`, `i1`, `d2`, `bm`) are used only as a fallback.
+Legacy rows with no commercial blob or GPU specification (such as `eg-*` and
+`ks-*`) keep `flavor`/`flavor_series` and their `legacy`/`active` tag but omit
+`instance_family` rather than guess.
 
 ### Attributes
 
@@ -199,7 +208,7 @@ not invent values:
 
 | Excluded / skipped | Reason |
 |---|---|
-| Zero-priced in-scope addons | The catalog contains unpublished/placeholder flavors (`b4`/`c4`/`r4`, `Mi-XXL-256`, zero `metal.eg-*`) and zero-priced `local-storage-gen4`/`free` aliases. Zero rows carry no `active` tag, and emitting them as billable free offers would misrepresent placeholders; only positive published rates are emitted. |
+| Zero-priced placeholder/unreferenced addons | The catalog contains zero-priced placeholders (`b4`/`c4`/`r4`, `Mi-XXL-256`, zero `metal.eg-*`) and an unreferenced zero-priced `local-storage-gen4` alias. They are not emitted as billable rates. A zero-priced local-storage addon explicitly referenced by a positive-priced instance's `addonFamilies` (the `local-storage-free-gb` tier) is retained as an explicit free tier. |
 | `publiccloud-instance-option-dc-adp`, `publiccloud-instance-option-managed-kubernetes-node` | Instance software/managed-service options, not base instance, Windows OS licence or local storage pricing. |
 | `publiccloud-storage`, `publiccloud-snapshot`, `publiccloud-bandwidth-*` | Block/object storage, snapshots and bandwidth are separate Public Cloud services, covered by other domains, not instance pricing. |
 | Databases, AI, networking and other `publiccloud-*` products | Separate services in the shared catalog. |
@@ -214,10 +223,12 @@ prices and `legacy` tag; consumers can filter on `addon_tags`.
 
 ## Assumptions and Limitations
 
-1. **Global market price, region availability.** The catalog does not publish
-   different currency amounts for ordinary 1-AZ regions; deployment-mode and
-   Local Zone differences are encoded in plan-code suffixes and are preserved
-   as separate SKUs. Region codes are availability metadata, not price keys.
+1. **Global market price, unrolled region availability.** The catalog does not
+   publish different currency amounts for ordinary 1-AZ regions; deployment-mode
+   and Local Zone differences are encoded in plan-code suffixes and are
+   preserved as separate SKUs. Where the catalog does declare applicable region
+   codes, they are unrolled into canonical `Region` values; rows without a
+   region configuration use the `global` fallback rather than inventing one.
 2. **Local Zone mapping is opaque.** The catalog identifies Local Zone price
    scopes as `LZ.EU`, `LZ.EUROZONE` and `LZ.AF` but does not map them to named
    cities/Local Zones; those scope labels are preserved verbatim. Local Zone
@@ -225,47 +236,52 @@ prices and `legacy` tag; consumers can filter on `addon_tags`.
    vRack, no Savings Plans) are documented provider constraints and are not
    synthesized into per-flavor availability booleans.
 3. **Zero-priced rows are ambiguous.** A zero price can mean a placeholder for
-   an unreleased flavor or a genuinely free alias. Because the catalog does not
-   mark them billable/active in a way that separates these cases, all zero rows
-   are omitted. This is safer than publishing false zero-cost instances.
+   an unreleased flavor or an explicit free tier. Unreferenced zero-priced
+   in-scope addons are omitted rather than published as zero-cost instances.
+   The `local-storage-free-gb` addon is the one explicit exception: it is
+   referenced by positive-priced instance flavors' `addonFamilies` and is
+   emitted as a `0 EUR` free local-storage tier.
 4. **Savings Plans / Reserved Capacity are not quoted here.** Only
    pay-as-you-go hourly and standard monthly postpaid catalog rows are
    normalized. Commitment pricing requires provider-specific plan configuration
    and is outside the public catalog payload.
 5. **No effective dates or promotions.** The catalog publishes neither per-row
    validity dates nor compute promotions; `EffectiveFrom`/`EffectiveTo` are
-   `nil`, and any future non-empty `promotions` should be researched before
-   ingestion.
+   `nil`. Non-empty `promotions` or non-zero `commitment` values are rejected
+   instead of being silently labeled `on_demand`.
 6. **Legacy and future schema drift.** Unknown products, unsupported plan-code
-   suffixes, missing rows or unexpected units fail the refresh with a wrapped
-   `connector.SourceError`, while unrelated products are ignored. Legacy rows
-   without commercial blobs retain raw identifiers and tags but no guessed
-   family or unit strings.
+   suffixes, missing rows, committed/promotional pricing or unexpected units
+   fail the refresh with a wrapped `connector.SourceError`, while unrelated
+   products are ignored. Legacy rows without commercial blobs retain raw
+   identifiers and tags but no guessed family or unit strings.
 7. **VAT and official invoice rounding.** Prices are net exact decimals. The
    provider's rendered price and invoice presentation may round differently.
 
 ## Testing
 
 `testdata/catalog.json` is a deterministic trimmed capture of the FR catalog
-containing 31 addons that normalize to **22 canonical records**:
+containing 31 addons that normalize to **105 canonical records** across 23
+distinct SKUs:
 
-- 20 instance records covering all documented families
-  (General Purpose, Compute, Memory, Storage Optimized, GPU, Discovery, Metal)
-  plus legacy flavors, 1-AZ / 3-AZ / Local Zone scopes, hourly and monthly
-  billing, Linux and bundled Windows OS, and GPU/NVMe technical specs;
+- 102 instance records from 20 positive-priced instance SKUs covering all
+  documented families (General Purpose, Compute, Memory, Storage Optimized, GPU,
+  Discovery, Metal) plus legacy flavors, 1-AZ / 3-AZ / Local Zone scopes, hourly
+  and monthly billing, Linux and bundled Windows OS, GPU/NVMe technical specs,
+  and region unrolling (15-region and 7-region lists, plus `global` fallback);
 - 1 Windows vCore-hour licence record;
-- 1 local-storage gen3 record;
-- exclusion witnesses: zero-priced placeholder/free aliases (`b4`, `Mi`,
-  local-storage `free`/`gen4`) and out-of-scope positive/zero products
+- 2 local-storage records (positive `gen3` and referenced zero-priced `free`);
+- exclusion witnesses: unreferenced zero-priced placeholders/aliases (`b4`,
+  `Mi`, local-storage `gen4`) and out-of-scope positive/zero products
   (`dc-adp` option, block storage, snapshot, bandwidth).
 
 Coverage includes exact record mapping (instance, monthly Windows, licence,
-local storage), `1e-8` price formatting, record counts and dimension
-distributions, deployment/local-zone price differences, optional addon links,
-GPU attributes, zero/out-of-scope exclusions, synthetic tier extraction and
-tier validation errors, market/unit/suffix/billing/price error paths,
-determinism and the generic connector contract via
-`testkit.AssertConnectorContract`.
+local storage, free local storage), `1e-8` price formatting, record counts and
+dimension distributions, deployment/local-zone price differences, region
+unrolling with `available_regions`, optional addon links, GPU attributes and
+the `technical.gpu` family fallback, zero/out-of-scope exclusions, synthetic
+tier extraction and tier bound validation errors, committed/promotional pricing
+rejection, market/unit/suffix/billing/price error paths, determinism and the
+generic connector contract via `testkit.AssertConnectorContract`.
 
 ```bash
 go test -v ./connectors/ovhcloud/compute/...
@@ -282,4 +298,5 @@ curl -sS 'https://eu.api.ovh.com/1.0/order/catalog/public/cloud?ovhSubsidiary=FR
 
 The shipped fixture is trimmed to the representative addons listed above; the
 normalizer was also verified against the complete captured FR payload
-(318 positive-priced in-scope records).
+(1,417 validated canonical records: 1,414 unrolled region records for 316
+positive-priced instance addons, 1 licence, and 2 local-storage tiers).
