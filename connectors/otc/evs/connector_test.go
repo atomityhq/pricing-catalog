@@ -72,11 +72,11 @@ func TestGPSSDv2PreservesIndependentPerformanceMeters(t *testing.T) {
 		case "evs-gp-ssd-v2-iops":
 			iops = record.BillingUnit == "iops-month" &&
 				record.Dimensions["included_iops"] == "3000" &&
-				record.Tier != nil && record.Tier.StartQuantity == "3000"
+				record.Tier != nil && record.Tier.StartQuantity == "3001"
 		case "evs-gp-ssd-v2-mbps":
-			throughput = record.BillingUnit == "mbps-month" &&
-				record.Dimensions["included_throughput_mbps"] == "125" &&
-				record.Tier != nil && record.Tier.StartQuantity == "125"
+			throughput = record.BillingUnit == "mibps-month" &&
+				record.Dimensions["included_throughput_mibps"] == "125" &&
+				record.Tier != nil && record.Tier.StartQuantity == "126"
 		}
 	}
 	if !capacity || !iops || !throughput {
