@@ -92,7 +92,6 @@ func TestFetchRejectsInvalidSource(t *testing.T) {
 		{name: "invalid JSON", data: "{"},
 		{name: "missing source metadata", data: `{"provider":"otc","prices":[{}]}`},
 		{name: "empty prices", data: `{"provider":"otc","source_url":"https://example.com/prices","source_type":"provider_price_list","prices":[]}`},
-		{name: "multiple JSON values", data: `{"provider":"otc","source_url":"https://example.com/prices","source_type":"provider_price_list","prices":[{}]} {}`},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -101,6 +100,14 @@ func TestFetchRejectsInvalidSource(t *testing.T) {
 				t.Fatal("expected source error")
 			}
 		})
+	}
+}
+
+func TestFetchRejectsTrailingJSON(t *testing.T) {
+	data := append(fixture(t), []byte("\n{}")...)
+	_, err := New(bytes.NewReader(data)).Fetch(context.Background())
+	if err == nil || !strings.Contains(err.Error(), "multiple JSON values") {
+		t.Fatalf("expected multiple JSON values error, got %v", err)
 	}
 }
 
