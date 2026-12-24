@@ -5,6 +5,7 @@ service: elasticache
 difficulty: medium
 target_connector: connectors/aws/elasticache/
 ---
+# COMPLETED
 
 # Amazon ElastiCache Pricing Connector
 
