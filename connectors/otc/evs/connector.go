@@ -56,9 +56,18 @@ func (c Connector) Fetch(ctx context.Context) ([]catalog.PricingRecord, error) {
 		return nil, fmt.Errorf("EVS source reader is nil")
 	}
 
+	decoder := json.NewDecoder(c.reader)
 	var raw source
-	if err := json.NewDecoder(c.reader).Decode(&raw); err != nil {
+	if err := decoder.Decode(&raw); err != nil {
 		return nil, fmt.Errorf("decode EVS source: %w", err)
+	}
+
+	var extra json.RawMessage
+	if err := decoder.Decode(&extra); err != io.EOF {
+		if err == nil {
+			return nil, fmt.Errorf("EVS source contains multiple JSON values")
+		}
+		return nil, fmt.Errorf("decode trailing EVS source data: %w", err)
 	}
 	if raw.Provider == "" || raw.SourceURL == "" || raw.SourceType == "" {
 		return nil, fmt.Errorf("EVS source is missing provider or source information")
