@@ -54,6 +54,9 @@ var termPattern = regexp.MustCompile(`^([1-9][0-9]*) Years?$`)
 func normalize(items []priceItem) ([]catalog.PricingRecord, error) {
 	records := make([]catalog.PricingRecord, 0, len(items))
 	for i, item := range items {
+		if isNotAPrice(item) {
+			continue
+		}
 		itemRecords, err := normalizeItem(item)
 		if err != nil {
 			return nil, fmt.Errorf("item %d (product %q, sku %q, region %q): %w",
@@ -62,6 +65,24 @@ func normalize(items []priceItem) ([]catalog.PricingRecord, error) {
 		records = append(records, itemRecords...)
 	}
 	return records, nil
+}
+
+// isNotAPrice reports rows that Azure publishes under Virtual Machines but
+// that are not purchasable prices. The rule is deliberately narrow, so that any
+// other unexpected row still fails the run.
+func isNotAPrice(item priceItem) bool {
+	// Azure's internal test meters, for example "Test-DCadsv5-series Linux".
+	if strings.HasPrefix(item.ProductName, "Test-") {
+		return true
+	}
+	// Zero-priced placeholders such as "SPOT Plus" or "Virtual Machines RI",
+	// which name no real region or no VM size. A zero price for a real size in
+	// a real region is kept.
+	price, ok := new(big.Rat).SetString(item.RetailPrice.String())
+	if !ok || price.Sign() != 0 {
+		return false
+	}
+	return item.ARMRegionName == "" || strings.EqualFold(item.ARMRegionName, "Global") || item.ARMSKUName == ""
 }
 
 func normalizeItem(item priceItem) ([]catalog.PricingRecord, error) {
