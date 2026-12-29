@@ -1,15 +1,23 @@
 package cloudrun
 
 import (
+	"encoding/json"
 	"fmt"
 	"maps"
+	"math/big"
 	"pricing-catalog/pkg/catalog"
+	"regexp"
+	"time"
 )
 
 const (
 	providerName = "gcp"
 	productName  = "Cloud Run"
 	serviceID    = "152E-C115-5142"
+)
+
+var tierQuantityPattern = regexp.MustCompile(
+	`^(0|[1-9][0-9]*)(\.[0-9]+)?$`,
 )
 
 func normalize(skus []sku) ([]catalog.PricingRecord, error) {
@@ -46,6 +54,10 @@ func normalizeSKU(item sku) ([]catalog.PricingRecord, error) {
 	dimensions := buildDimensions(c)
 
 	info := item.PricingInfo[0]
+	var effectiveFrom *time.Time
+	if !info.EffectiveTime.IsZero() {
+		effectiveFrom = &info.EffectiveTime
+	}
 	attributes := buildAttributes(item, info)
 	expr := info.PricingExpression
 	rates := expr.TieredRates
@@ -79,7 +91,7 @@ func normalizeSKU(item sku) ([]catalog.PricingRecord, error) {
 					Currency: rate.UnitPrice.CurrencyCode,
 				},
 				Tier:          tier,
-				EffectiveFrom: &info.EffectiveTime,
+				EffectiveFrom: effectiveFrom,
 				Source: catalog.Source{
 					Type: "gcp_cloud_billing_catalog",
 					URL:  "https://cloudbilling.googleapis.com/v1/services/" + serviceID + "/skus",
@@ -131,14 +143,39 @@ func buildTier(rates []tieredRate, index int) (*catalog.Tier, error) {
 		return nil, fmt.Errorf("index out of range: %d", index)
 	}
 	start := rates[index].StartUsageAmount.String()
+	startValue, err := parseTierQuantity(rates[index].StartUsageAmount)
+	if err != nil {
+		return nil, err
+	}
 	var end string
 	if index+1 < len(rates) {
 		end = rates[index+1].StartUsageAmount.String()
+		endValue, err := parseTierQuantity(rates[index+1].StartUsageAmount)
+		if err != nil {
+			return nil, err
+		}
+		if startValue.Cmp(endValue) >= 0 {
+			return nil, fmt.Errorf("invalid tier range: %s to %s", start, end)
+		}
 	}
 	return &catalog.Tier{
 		StartQuantity: start,
 		EndQuantity:   end,
 	}, nil
+}
+
+func parseTierQuantity(value json.Number) (*big.Rat, error) {
+	valueStr := value.String()
+
+	if !tierQuantityPattern.MatchString(valueStr) {
+		return nil, fmt.Errorf("invalid tier quantity: %q", valueStr)
+	}
+
+	quantity, ok := new(big.Rat).SetString(valueStr)
+	if !ok {
+		return nil, fmt.Errorf("cannot parse tier quantity: %q", valueStr)
+	}
+	return quantity, nil
 }
 
 func buildAttributes(item sku, info pricingInfo) map[string]string {

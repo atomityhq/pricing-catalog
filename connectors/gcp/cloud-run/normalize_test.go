@@ -1,11 +1,13 @@
 package cloudrun
 
 import (
+	"encoding/json"
 	"maps"
 	"reflect"
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"pricing-catalog/pkg/catalog"
 )
@@ -57,6 +59,23 @@ func fixtureSKU(t *testing.T, id string) sku {
 	}
 	t.Fatalf("missing fixture SKU %s", id)
 	return sku{}
+}
+
+func TestNormalizeMissingEffectiveTime(t *testing.T) {
+	item := fixtureSKU(t, "2DA5-55D3-E679")
+	item.PricingInfo[0].EffectiveTime = time.Time{}
+	records, err := normalizeSKU(item)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(records) != 2 {
+		t.Fatalf("got %d records, want 2", len(records))
+	}
+	for _, r := range records {
+		if r.EffectiveFrom != nil {
+			t.Errorf("got EffectiveFrom %v, want nil for missing effectiveTime", r.EffectiveFrom)
+		}
+	}
 }
 
 func TestNormalizeRequests(t *testing.T) {
@@ -196,6 +215,48 @@ func TestNormalizeInvalidSKU(t *testing.T) {
 				t.Errorf("missing SKU ID in error context: %v", err)
 			}
 		})
+	}
+}
+
+func TestBuildTierInvalidBounds(t *testing.T) {
+	for _, tc := range []struct {
+		name        string
+		start, next json.Number
+	}{
+		{"missing start", "", "1"},
+		{"negative start", "-1", "1"},
+		{"missing next boundary", "0", ""},
+		{"negative next boundary", "0", "-1"},
+		{"exponent", "0", "1e3"},
+		{"leading zero", "01", "2"},
+		{"fraction notation", "1/2", "1"},
+		{"duplicate", "10", "10"},
+		{"equal decimals", "10.0", "10.00"},
+		{"decreasing", "10", "2"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			rates := []tieredRate{{StartUsageAmount: tc.start}, {StartUsageAmount: tc.next}}
+			if tier, err := buildTier(rates, 0); err == nil || tier != nil {
+				t.Fatalf("got tier %+v, err %v, want nil tier and error", tier, err)
+			}
+		})
+	}
+}
+
+func TestBuildTierExactDecimals(t *testing.T) {
+	// These distinct boundaries round to the same float64.
+	rates := []tieredRate{
+		{StartUsageAmount: "1.00000000000000001"},
+		{StartUsageAmount: "1.000000000000000020"},
+	}
+	for i, want := range []catalog.Tier{
+		{StartQuantity: "1.00000000000000001", EndQuantity: "1.000000000000000020"},
+		{StartQuantity: "1.000000000000000020"},
+	} {
+		got, err := buildTier(rates, i)
+		if err != nil || got == nil || *got != want {
+			t.Fatalf("tier %d: got %+v, err %v, want %+v", i, got, err, want)
+		}
 	}
 }
 

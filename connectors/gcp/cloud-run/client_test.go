@@ -21,6 +21,37 @@ func newTestConnector(t *testing.T, handler http.HandlerFunc) *Connector {
 	return c
 }
 
+func TestDecodeResponseTrailingData(t *testing.T) {
+	const page = `{"skus":[{"skuId":"first"}],"nextPageToken":"next"}`
+	for _, tc := range []struct {
+		name, suffix string
+		wantErr      bool
+	}{
+		{"end of input", "", false},
+		{"whitespace", " \t\r\n", false},
+		{"second object", `{"skus":[]}`, true},
+		{"extra null", " null", true},
+		{"trailing garbage", " broken", true},
+		{"truncated second object", `{"skus":`, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := decodeResponse(strings.NewReader(page + tc.suffix))
+			if tc.wantErr {
+				if err == nil || len(got.SKUs) != 0 || got.NextPageToken != "" {
+					t.Fatalf("got %+v, err %v, want error without partial results", got, err)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(got.SKUs) != 1 || got.SKUs[0].SKUID != "first" || got.NextPageToken != "next" {
+				t.Fatalf("unexpected page: %+v", got)
+			}
+		})
+	}
+}
+
 func TestFetchSKUsPagination(t *testing.T) {
 	const token = "next+/=& page"
 	c := newTestConnector(t, func(w http.ResponseWriter, r *http.Request) {

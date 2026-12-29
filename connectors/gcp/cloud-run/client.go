@@ -17,6 +17,16 @@ func decodeResponse(r io.Reader) (apiResponse, error) {
 	if err != nil {
 		return apiResponse{}, fmt.Errorf("decoder error: %w", err)
 	}
+	var extra json.RawMessage
+	err = decoder.Decode(&extra)
+
+	if err == nil {
+		return apiResponse{}, fmt.Errorf("unexpected extra JSON value")
+	}
+
+	if err != io.EOF {
+		return apiResponse{}, fmt.Errorf("invalid trailing data: %w", err)
+	}
 	return response, nil
 }
 
